@@ -3,25 +3,33 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'org.flywaydb:flyway-database-postgresql:11.1.0'
+        classpath 'org.flywaydb:flyway-database-postgresql:11.15.0'
     }
 }
 
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.4'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'com.vaadin' version '24.8.6'
-    id 'org.flywaydb.flyway' version '11.8.0'
+    id 'com.vaadin' version '24.10.7'
+    id 'org.flywaydb.flyway' version '11.15.0'
     id 'org.jooq.jooq-codegen-gradle' version '3.20.3'
 }
+
+ext['tomcat.version'] = '10.1.62'
+ext['netty.version'] = '4.1.141.Final'
+ext['jackson-bom.version'] = '2.22.4'
+ext['rabbit-amqp-client.version'] = '5.38.0'
+ext['commons-lang3.version'] = '3.22.0'
+ext['logback.version'] = '1.5.38'
+ext['postgresql.version'] = '42.7.15'
 
 group = 'vallterra'
 version = '0.0.1-SNAPSHOT'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(24)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -36,45 +44,47 @@ repositories {
 }
 
 ext {
-    set('vaadinVersion', '24.8.6')
+    set('vaadinVersion', '24.10.7')
 }
 
 layout.buildDirectory.set(layout.projectDirectory.dir((System.getenv('GRADLE_BUILD_DIR') ?: 'build')))
 
 dependencies {
-    implementation 'com.vaadin:vaadin-spring-boot-starter:24.8.6'
-    implementation 'org.springframework.boot:spring-boot-starter-security:3.5.4'
-    implementation 'org.flywaydb:flyway-core:11.8.0'
-    implementation 'org.springframework.boot:spring-boot-starter-jooq:3.5.4'
+    implementation 'com.vaadin:vaadin-spring-boot-starter:24.10.7'
+    implementation 'com.google.guava:guava:33.7.2-jre'
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation 'org.springframework.boot:spring-boot-starter-security:3.5.16'
+    implementation 'org.flywaydb:flyway-core:11.15.0'
+    implementation 'org.springframework.boot:spring-boot-starter-jooq:3.5.16'
     implementation 'org.jooq.jooq-codegen-gradle:org.jooq.jooq-codegen-gradle.gradle.plugin:3.20.3'
     implementation 'org.mapstruct:mapstruct:1.6.3'
     implementation 'org.jooq:jooq:3.20.3'
 
-    compileOnly 'org.projectlombok:lombok:1.18.38'
+    compileOnly 'org.projectlombok:lombok:1.18.42'
 
-    developmentOnly 'org.springframework.boot:spring-boot-devtools:3.5.4'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools:3.5.16'
 
-    runtimeOnly 'org.postgresql:postgresql:42.7.5'
-    runtimeOnly 'org.flywaydb:flyway-database-postgresql:11.8.0'
+    runtimeOnly 'org.postgresql:postgresql:42.7.15'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql:11.15.0'
 
-    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
     annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.5.4'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.5.16'
     testImplementation 'org.testcontainers:testcontainers:1.21.0'
     testImplementation 'org.testcontainers:postgresql:1.21.0'
     testImplementation 'org.testcontainers:junit-jupiter:1.21.0'
 
-    testCompileOnly 'org.projectlombok:lombok:1.18.38'
+    testCompileOnly 'org.projectlombok:lombok:1.18.42'
 
-    testAnnotationProcessor 'org.projectlombok:lombok:1.18.38'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.42'
 
-    jooqCodegen 'org.postgresql:postgresql:42.7.5'
+    jooqCodegen 'org.postgresql:postgresql:42.7.15'
 }
 
 dependencyManagement {
     imports {
-        mavenBom 'com.vaadin:vaadin-bom:${vaadinVersion}'
+        mavenBom "com.vaadin:vaadin-bom:${vaadinVersion}"
     }
 }
 

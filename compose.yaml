@@ -43,7 +43,12 @@ services:
       interval: 30s
       retries: 3
   nginx:
-    image: nginx:alpine
+    image: bookkeeper-nginx:1.30.8-20261124
+    build:
+      context: nginx
+      dockerfile_inline: |
+        FROM nginx:1.30.8-alpine
+        RUN apk upgrade --no-cache
     container_name: nginx-proxy
     depends_on:
       bookkeeper:

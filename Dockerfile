@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.6
-ARG JAVA_VERSION=24
+ARG JAVA_VERSION=25
 
 # Build requires PostgreSQL 17 for JOOQ code generation
 FROM postgres:17 AS build
@@ -10,14 +10,14 @@ ENV DB_NAME=vallterra_gen \
     DB_USER=bookkeeper \
     DB_PASSWORD=admin \
     JAVA_VERSION=$JAVA_VERSION \
-    GRADLE_VERSION=8.14 \
+    GRADLE_VERSION=9.2.1 \
     JAVA_HOME=/opt/java \
     PATH="${PATH}:${JAVA_HOME}/bin"
 
 RUN apt update && \
     # Install dependencies
     apt install -y --no-install-recommends curl unzip gnupg ca-certificates && \
-    # Install JDK 24
+    # Install JDK
     curl -fsSL https://api.adoptium.net/v3/binary/latest/${JAVA_VERSION}/ga/linux/x64/jdk/hotspot/normal/eclipse?project=jdk \
         -o /tmp/jdk.tar.gz && \
     mkdir -p ${JAVA_HOME} && tar --strip-components=1 -xzf /tmp/jdk.tar.gz -C ${JAVA_HOME} && \
@@ -43,6 +43,7 @@ RUN set -eux; \
     rm -f /workspace/db-init/init_vallterra_gen.sql
 
 FROM eclipse-temurin:${JAVA_VERSION}-jre AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends wget && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /workspace/build/libs/*-SNAPSHOT.jar /app/app.jar
 COPY /devops/certs/bookkeeper /app/devops/certs/bookkeeper
@@ -56,6 +57,6 @@ USER spring:spring
 ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 9696
 HEALTHCHECK --interval=30s --retries=3 \
-  CMD wget -q --spider https://127.0.0.1:9696/actuator/health || exit 1
+  CMD wget -q --spider http://127.0.0.1:9696/actuator/health || exit 1
 
 ENTRYPOINT ["java","-jar","/app/app.jar","--spring.profiles.active=prod"]
