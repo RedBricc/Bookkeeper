@@ -64,5 +64,6 @@ services:
       - ./devops/certs/bookkeeper:/etc/nginx/certs/bookkeeper:ro
       - ./devops/certs/wiki:/etc/nginx/certs/wiki:ro
       - ./devops/certs/adapticrawl:/etc/nginx/certs/adapticrawl:ro
+      - /srv/adapticrawl-reports:/srv/adapticrawl-reports:ro
     networks: [ web ]
     restart: unless-stopped
