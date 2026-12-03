@@ -65,5 +65,8 @@ services:
       - ./devops/certs/wiki:/etc/nginx/certs/wiki:ro
       - ./devops/certs/adapticrawl:/etc/nginx/certs/adapticrawl:ro
       - /srv/adapticrawl-reports:/srv/adapticrawl-reports:ro
+      - /var/lib/dot-terminal:/run/dot-terminal:ro
+      - /var/lib/dot-terminal-proxy:/etc/nginx/dot-terminal:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     networks: [ web ]
     restart: unless-stopped
