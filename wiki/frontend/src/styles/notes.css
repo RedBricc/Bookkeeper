@@ -1,11 +1,39 @@
 #notes, .notes-section-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: .85em 10px;
     width: 100%;
+    font-family: system-ui, sans-serif;
+    letter-spacing: normal;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
 
-    & h1, h2, h3, h4, h5, h6 {
+    .dark & {
+        color: #e6eaef;
+    }
+
+    & :is(h1, h2, h3, h4, h5, h6) {
         flex-basis: 100%;
+        margin: 0;
+        color: var(--text-dark);
+        line-height: 1.25;
+        text-wrap: balance;
+
+        &:not(:first-child) {
+            margin-top: .5em;
+        }
+
+        @media screen and (max-width: 1300px) {
+            scroll-margin-top: calc(var(--content-widget-header-height) + .5rem);
+        }
+    }
+
+    & h1 {
+        font-size: clamp(1.5rem, 8vw, 2rem);
+    }
+
+    & h2 {
+        font-size: clamp(1.25rem, 6vw, 1.5rem);
     }
 
     & p {
@@ -14,9 +42,14 @@
         margin: 0;
     }
 
-    & :is(p, li) a {
+    & a:focus-visible {
         text-decoration: underline;
+        text-decoration-thickness: .06em;
         text-underline-offset: .15em;
+
+        &.unavailable {
+            text-decoration-style: dotted;
+        }
     }
 
     & img {

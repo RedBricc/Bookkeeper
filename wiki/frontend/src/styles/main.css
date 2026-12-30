@@ -2,12 +2,12 @@
     --primary-light: #FF8F70;
     --primary: tomato;
     --primary-dark: #e65a42;
-    --unavailable: #bb1010;
+    --link: #364fa8;
+    --link-hover: #233572;
+    --unavailable: #a3324a;
     --secondary-light: #74b6f0;
     --secondary: #56a8f0;
-    --secondary-dark: #70bfff;
     --secondary-dark: #52b1ff;
-    --secondary-a: #56a8f0b4;
     --dark: #343a40;
     --dark-always: #343a40;
     --light: #fffffa;
@@ -35,12 +35,13 @@
     --primary-light: #a5a3ff;
     --primary: #908eff;
     --primary-dark: #6e6cff;
-    --unavailable: #ce516c;
+    --link: #b6beff;
+    --link-hover: #dce0ff;
+    --unavailable: #ff9ea9;
     --secondary-light: #696aa3;
     --secondary: #5b5c7c;
     --secondary-dark: #383963;
     --secondary-highlight: #494bbd;
-    --secondary-a: #5b5c7cbd;
     --dark: #fffffa;
     --light: #343a40;
     --light-bright: #42464b;
@@ -74,7 +75,6 @@ html {
     color: var(--text-dark);
     scroll-behavior: smooth;
     overflow-y: scroll;
-    text-rendering: optimizeSpeed;
     letter-spacing: 0.6px;
 
     &.large {
@@ -193,23 +193,23 @@ button {
         box-shadow: none !important;
 
         @media screen and (max-width: 1300px) {
-            border-radius: 0px;
+            border-radius: 0;
             margin-top: 0;
-            padding-top: calc(5vh + 2rem);
+            padding-top: calc(var(--content-widget-header-height) + 3vh);
 
             @media screen and (max-width: 500px) {
                 width: 100%;
-                padding: calc(5vh + 2rem) 30px 200px 30px;
+                padding-inline: 30px;
 
                 .large & {
-                    padding: calc(5vh + 2rem) 10px 200px 10px !important;
+                    padding-inline: 10px;
                 }
 
                 @media screen and (max-width: 400px) {
-                    padding: calc(5vh + 2rem) 20px 200px 20px;
+                    padding-inline: 20px;
 
                     @media screen and (max-width: 300px) {
-                        padding: calc(5vh + 2rem) 10px 200px 10px;
+                        padding-inline: 10px;
                     }
                 }
             }
@@ -357,13 +357,13 @@ select {
 }
 
 a {
-    color: var(--primary);
+    color: var(--link);
     text-decoration: none;
     font-weight: normal;
     cursor: pointer;
 
     &:hover {
-        color: var(--primary-light);
+        color: var(--link-hover);
     }
 
     &[disabled] {
@@ -385,14 +385,6 @@ h1 {
 
 h2, h3, h4, h5, h6 {
     margin: 0 0 5px 0;
-}
-
-p {
-    text-align: justify;
-
-    .large & {
-        text-align: left;
-    }
 }
 
 li, ul {

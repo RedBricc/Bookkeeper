@@ -354,7 +354,11 @@
     height: 100dvh;
     top: 0;
     z-index: 1000;
-    
+
+    @media screen and (max-width: 1300px) {
+        z-index: 2100;
+    }
+
     .profile-widget {
         --profile-widget-width: 25rem;
         --profile-widget-height: 4.5rem;
@@ -373,42 +377,32 @@
         border-radius: 100px;
         font-size: 1.25rem;
         max-width: var(--profile-widget-width);
-        background-color: var(--secondary-a);
+        background-color: var(--secondary-light);
         box-shadow: 0 0 10px var(--secondary-dark);
 
-        background-color: var(--secondary-light);                
-        @media screen and (max-width: 1700px) {
-            right: 70px;
+        @media screen and (min-width: 1301px) and (max-width: 1700px) {
+            position: fixed;
+            right: 12px;
 
-            @media screen and (max-width: 1480px) {
-                --profile-widget-height: 4rem;
-                gap: 12px;
+            &.closed {
+                --profile-widget-height: 52px;
+            }
+        }
 
-                @media screen and (max-width: 1480px) {
-                    --profile-widget-width: calc(100vw - 140px);
+        @media screen and (max-width: 1300px) {
+            --profile-widget-width: calc(min(var(--main-container-width), 100vw - 2 * var(--main-container-margin-sides)) - 10px);
+            --profile-widget-height: calc(var(--content-widget-header-height) - 10px);
+            top: 5px;
+            right: calc(var(--main-container-margin-sides) + 5px);
+            bottom: auto;
+            gap: 12px;
 
-
-                    @media screen and (max-width: 800px) {
-                        --profile-widget-width: calc(100vw - 100px);
-                        right: 50px;
-
-                        @media screen and (max-width: 500px) {
-                            --profile-widget-width: calc(100vw - 60px);
-                            right: 30px;
-
-                            .large & {
-                                --profile-widget-width: calc(100vw - 20px);
-                                --profile-widget-height: 3rem;
-                                right: 10px;
-                                bottom: 10px;
-
-                                font-size: 0.75rem;
-                                width: var(--profile-widget-width);
-                                justify-content: space-between;
-                                gap: unset;
-                            }
-                        }
-                    }
+            @media screen and (max-width: 500px) {
+                .large & {
+                    font-size: 0.75rem;
+                    width: var(--profile-widget-width);
+                    justify-content: space-between;
+                    gap: 0;
                 }
             }
         }
