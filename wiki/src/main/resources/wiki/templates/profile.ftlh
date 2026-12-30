@@ -1,15 +1,17 @@
+<#macro portrait>
+    <#local traveler = "/assets/static/profile_full_v2.webp">
+    <img class="profile-avatar" alt="Profile picture" src="${portraitUrl!traveler}"
+         <#if portraitUrl??>onerror="this.onerror = null; this.src = '${traveler}'"</#if>>
+    <img class="profile-frame" alt="Profile frame" src="/assets/static/profile_frame.webp">
+</#macro>
+
 <#assign profile = content.profile>
 <#assign character = profile.character>
 <#if view?string != "PROFILE_EDIT">
 <div id="profile" class="profile">
         <div class="profile-top-container">
             <div class="profile-image-container">
-                <#if character.image?has_content>
-                <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/${character.image?url}">
-                <#else>
-                <img class="profile-avatar" alt="Profile picture" src="/assets/static/profile_full_v2.webp">
-                </#if>
-                <img class="profile-frame" alt="Profile frame" src="/assets/static/profile_frame.webp">
+                <@portrait/>
                 <#if profile.canEdit>
                 <div class="profile-actions">
                     <a class="profile-action transition"
@@ -176,12 +178,7 @@
     <input type="hidden" hidden id="id" name="id" value="${character.id!""}">
     <div class="profile-top-container">
         <div class="profile-image-container edit">
-            <#if character.image?has_content>
-            <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/${character.image?url}">
-            <#else>
-            <img class="profile-avatar" alt="Profile picture" src="/assets/static/profile_full_v2.webp">
-            </#if>
-            <img class="profile-frame" alt="Profile frame" src="/assets/static/profile_frame.webp">
+            <@portrait/>
             <div class="profile-image-upload">
                 <label for="image" class="edit-image">
                     <span class="material-symbols-outlined">upload_file</span>

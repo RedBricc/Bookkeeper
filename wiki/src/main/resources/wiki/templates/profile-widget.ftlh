@@ -1,9 +1,11 @@
 <button class="profile-widget closed" onclick="htmx.toggleClass(this, 'closed')">
     <div class="avatar-container">
-        <#if (viewer.character.image)?has_content>
-        <img class="avatar transition" alt="Profile picture" src="/assets/uploaded/profile_image/${viewer.character.image?url}">
+        <#assign travelerAvatar = "/assets/static/profile_small.webp">
+        <#if avatarUrl??>
+        <img class="avatar transition" alt="Profile picture" src="${avatarUrl}"
+             onerror="this.onerror = null; this.classList.add('full'); this.src = '${travelerAvatar}'">
         <#else>
-        <img class="avatar transition full" alt="Profile picture" src="/assets/static/profile_small.webp">
+        <img class="avatar transition full" alt="Profile picture" src="${travelerAvatar}">
         </#if>
     </div>
     <a class="username"

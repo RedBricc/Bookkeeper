@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import vallterra.bookkeeper.backend.user.CharacterRepository;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -61,6 +62,29 @@ class ProfileApiTest extends AbstractWikiIntegrationTest {
     }
 
     @Test
+    void usesTravelerForAMissingPortraitWithoutChangingTheStoredFilename() throws Exception {
+        var missing = "Aria-" + "0".repeat(64) + ".webp";
+        characterRepository.save(hero.setImage(missing));
+
+        for (var url : List.of("/profile", "/profile/edit")) {
+            var result = mockMvc.perform(get(url).session(session)).andExpect(status().isOk()).andReturn();
+            var html = Jsoup.parse(result.getResponse().getContentAsString());
+            assertThat(html.select(".profile-avatar").attr("src")).isEqualTo("/assets/static/profile_full_v2.webp");
+            assertThat(html.select("#profile-widget .avatar.full").attr("src")).isEqualTo("/assets/static/profile_small.webp");
+            assertThat(html.select("img[src*='" + missing + "']")).isEmpty();
+        }
+
+        var widget = mockMvc.perform(get("/profile-widget").session(session)).andExpect(status().isOk()).andReturn();
+        var avatar = Jsoup.parse(widget.getResponse().getContentAsString()).select(".avatar.full");
+        assertThat(avatar.attr("src")).isEqualTo("/assets/static/profile_small.webp");
+        assertThat(characterRepository.getById(hero.getId()).getImage()).isEqualTo(missing);
+
+        mockMvc.perform(get("/assets/uploaded/profile_image/" + missing)).andExpect(status().isNotFound());
+        mockMvc.perform(get("/assets/static/profile_full_v2.webp")).andExpect(status().isOk());
+        mockMvc.perform(get("/assets/static/profile_small.webp")).andExpect(status().isOk());
+    }
+
+    @Test
     void storesTheActualImageAndOnlyTheEditableProfileFields() throws Exception {
         var bytes = new ClassPathResource("wiki/assets/static/logo_64.webp").getContentAsByteArray();
         var image = new MockMultipartFile(
@@ -97,11 +121,21 @@ class ProfileApiTest extends AbstractWikiIntegrationTest {
         assertThat(saved.getNotes()).isEqualTo(hero.getNotes());
         assertThat(saved.getImage()).matches("Aria-[0-9a-f]{64}[.]webp");
 
-        var portrait = mockMvc.perform(get("/assets/uploaded/profile_image/" + saved.getImage()))
+        var portraitUrl = "/assets/uploaded/profile_image/" + saved.getImage();
+        assertThat(html.select(".profile-avatar").attr("src")).isEqualTo(portraitUrl);
+        assertThat(html.select("#profile-widget .avatar").attr("src")).isEqualTo(portraitUrl);
+        assertThat(html.select("#profile-widget .avatar.full")).isEmpty();
+
+        var portrait = mockMvc.perform(get(portraitUrl))
                 .andExpect(status().isOk())
                 .andReturn();
         assertThat(portrait.getResponse().getContentType()).isEqualTo("image/webp");
         assertThat(portrait.getResponse().getContentAsByteArray()).isEqualTo(bytes);
+
+        var other = mockMvc.perform(get("/profile?character=Bryn").session(session)).andExpect(status().isOk()).andReturn();
+        var otherProfile = Jsoup.parse(other.getResponse().getContentAsString());
+        assertThat(otherProfile.select(".profile-avatar").attr("src")).isEqualTo("/assets/static/profile_full_v2.webp");
+        assertThat(otherProfile.select("#profile-widget .avatar").attr("src")).isEqualTo(portraitUrl);
     }
 
     @Test

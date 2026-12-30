@@ -75,11 +75,16 @@ public class ProfileApi {
             viewer.requireOwner(profile.character());
         }
 
-        return wikiPages.page(
+        var page = wikiPages.page(
                 view,
                 viewer,
                 ProfileContent.from(profile)
         );
+        if (view != WikiViewType.USER_NOTES) {
+            page.addObject("portraitUrl", wikiPages.portraitUrl(profile.character().getImage()));
+        }
+
+        return page;
     }
 
 }

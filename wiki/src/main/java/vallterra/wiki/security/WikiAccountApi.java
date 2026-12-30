@@ -50,11 +50,7 @@ public class WikiAccountApi {
 
     @GetMapping("/profile-widget")
     public ModelAndView profileWidget() {
-        return new ModelAndView(
-                "profile-widget",
-                "viewer",
-                wikiSession.viewer()
-        );
+        return wikiPages.profileWidget(wikiSession.viewer());
     }
 
     @RequestMapping(path = "/settings", method = {GET, POST})
