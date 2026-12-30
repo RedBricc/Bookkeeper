@@ -20,6 +20,4 @@ public interface QuestRepository {
 
     List<Quest> findByNameContaining(String name);
 
-    List<Quest> findByLocationContaining(String location);
-
 }

@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.jooq.DSLContext;
 import org.jooq.generated.tables.pojos.WikiUser;
 import org.springframework.stereotype.Repository;
+import vallterra.bookkeeper.backend.repository.RepositoryRecords;
 import vallterra.bookkeeper.backend.user.WikiUserRepository;
 
 import static org.jooq.generated.Tables.WIKI_USER;
@@ -24,8 +25,13 @@ public class WikiUserRepositoryImpl implements WikiUserRepository {
     @Override
     public WikiUser save(WikiUser user) {
         var record = db.newRecord(WIKI_USER, user);
-        record.store();
-        return record.into(WikiUser.class);
+
+        return RepositoryRecords.save(
+                db,
+                record,
+                WIKI_USER.ID,
+                WikiUser.class
+        );
     }
 
 }

@@ -5,6 +5,7 @@ import org.jooq.DSLContext;
 import org.jooq.generated.tables.pojos.Adventure;
 import org.springframework.stereotype.Repository;
 import vallterra.bookkeeper.backend.adventure.AdventureRepository;
+import vallterra.bookkeeper.backend.repository.RepositoryRecords;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,12 +19,6 @@ public class AdventureRepositoryImpl implements AdventureRepository {
     private final DSLContext db;
 
     @Override
-    public List<Adventure> findAll() {
-        return db.selectFrom(ADVENTURE)
-                .fetchInto(Adventure.class);
-    }
-
-    @Override
     public Optional<Adventure> findById(Integer id) {
         return db.selectFrom(ADVENTURE)
                 .where(ADVENTURE.ID.eq(id))
@@ -33,8 +28,17 @@ public class AdventureRepositoryImpl implements AdventureRepository {
     @Override
     public Adventure save(Adventure adventure) {
         var record = db.newRecord(ADVENTURE, adventure);
-        record.store();
-        return record.into(Adventure.class);
+        if (adventure.getId() != null) {
+            record.touched(ADVENTURE.CREATED_AT, false);
+            record.touched(ADVENTURE.UPDATED_AT, false);
+        }
+
+        return RepositoryRecords.save(
+                db,
+                record,
+                ADVENTURE.ID,
+                Adventure.class
+        );
     }
 
     @Override
@@ -57,4 +61,5 @@ public class AdventureRepositoryImpl implements AdventureRepository {
                 .where(ADVENTURE.SLUG.containsIgnoreCase(slug))
                 .fetchInto(Adventure.class);
     }
+
 }

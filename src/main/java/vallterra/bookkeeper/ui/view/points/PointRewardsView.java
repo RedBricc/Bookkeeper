@@ -7,7 +7,7 @@ import jakarta.annotation.security.PermitAll;
 import org.jooq.generated.tables.records.PointRewardRecord;
 import vallterra.bookkeeper.ui.MainLayout;
 import vallterra.bookkeeper.ui.component.grid.BookkeeperGridLayout;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import vallterra.bookkeeper.ui.data.GridContext;
 
 import java.util.List;
 
@@ -16,12 +16,16 @@ import static org.jooq.generated.tables.PointReward.POINT_REWARD;
 @Route(value = "point-rewards", layout = MainLayout.class)
 @PermitAll
 public class PointRewardsView extends BookkeeperGridLayout<PointRewardRecord> {
-    public PointRewardsView(ContextAccess contextAccess) {
-        super(POINT_REWARD, contextAccess, "Point Rewards");
+
+    public PointRewardsView(GridContext gridContext) {
+        super(
+                POINT_REWARD,
+                gridContext,
+                "Point Rewards"
+        );
         setSizeFull();
 
         configureGrid();
-        configureToolbar();
     }
 
     private void configureGrid() {
@@ -35,7 +39,4 @@ public class PointRewardsView extends BookkeeperGridLayout<PointRewardRecord> {
         grid().sort(List.of(new GridSortOrder<>(costColumn, SortDirection.ASCENDING)));
     }
 
-    private void configureToolbar() {
-        // TODO: Add toolbar components
-    }
 }

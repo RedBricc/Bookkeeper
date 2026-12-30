@@ -5,6 +5,7 @@ import org.jooq.DSLContext;
 import org.jooq.generated.tables.pojos.Quest;
 import org.springframework.stereotype.Repository;
 import vallterra.bookkeeper.backend.quest.QuestRepository;
+import vallterra.bookkeeper.backend.repository.RepositoryRecords;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,8 +34,13 @@ public class QuestRepositoryImpl implements QuestRepository {
     @Override
     public Quest save(Quest quest) {
         var record = db.newRecord(QUEST, quest);
-        record.store();
-        return record.into(Quest.class);
+
+        return RepositoryRecords.save(
+                db,
+                record,
+                QUEST.ID,
+                Quest.class
+        );
     }
 
     @Override
@@ -51,10 +57,4 @@ public class QuestRepositoryImpl implements QuestRepository {
                 .fetchInto(Quest.class);
     }
 
-    @Override
-    public List<Quest> findByLocationContaining(String location) {
-        return db.selectFrom(QUEST)
-                .where(QUEST.LOCATION.containsIgnoreCase(location))
-                .fetchInto(Quest.class);
-    }
 }

@@ -1,17 +1,15 @@
-package vallterra.bookkeeper.test_record.record.Impl;
+package vallterra.bookkeeper.test_record.record;
 
 import org.jooq.DSLContext;
 import org.jooq.Table;
 import org.jooq.TableField;
-import org.jooq.generated.tables.VallterraUser;
+import org.jooq.generated.tables.pojos.VallterraUser;
 import org.jooq.generated.tables.records.VallterraUserRecord;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-import vallterra.bookkeeper.test_record.record.JooqTestRecord;
 
 import static org.jooq.generated.tables.VallterraUser.VALLTERRA_USER;
-
 
 @Component
 @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
@@ -36,6 +34,7 @@ public class TestVallterraUser extends JooqTestRecord<VallterraUserRecord, Vallt
         return VallterraUser.class;
     }
 
+    @Override
     protected VallterraUserRecord setMinimal(VallterraUserRecord record) {
         return record
                 .setPrefersDark(true)
@@ -43,6 +42,7 @@ public class TestVallterraUser extends JooqTestRecord<VallterraUserRecord, Vallt
                 .setAllowLarge(true);
     }
 
+    @Override
     protected VallterraUserRecord setFull(VallterraUserRecord record) {
         return setMinimal(record)
                 .setPlayerName("Test Player");

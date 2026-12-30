@@ -14,8 +14,6 @@ public interface BookkeeperUserRepository {
 
     BookkeeperUser save(@NotNull BookkeeperUser user);
 
-    Optional<BookkeeperUser> findById(@NotNull Integer bookkeeperUserId);
-
     Optional<BookkeeperUser> findByUsernameIgnoreCase(@NotNull String username);
 
 }

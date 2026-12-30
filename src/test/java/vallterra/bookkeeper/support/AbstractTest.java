@@ -1,4 +1,4 @@
-package vallterra.bookkeeper.abstarct;
+package vallterra.bookkeeper.support;
 
 import org.springframework.test.context.ActiveProfiles;
 

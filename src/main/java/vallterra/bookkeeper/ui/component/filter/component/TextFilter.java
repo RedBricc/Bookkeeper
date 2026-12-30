@@ -3,46 +3,33 @@ package vallterra.bookkeeper.ui.component.filter.component;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import jakarta.annotation.Nullable;
 import org.apache.commons.lang3.StringUtils;
 import org.jooq.Condition;
-import org.jooq.Record;
 import org.jooq.TableField;
 import vallterra.bookkeeper.ui.component.filter.FilterComponent;
 import vallterra.bookkeeper.ui.component.filter.FilterLabelPosition;
 
-import java.util.function.Supplier;
-
 public class TextFilter extends TextField
         implements FilterComponent<TextField, String> {
 
-    private final Supplier<Condition> conditionSupplier;
-    private final boolean caseSensitive;
+    private final TableField<?, String> field;
+    private final boolean isCaseSensitive;
 
-    public <R extends Record> TextFilter(TableField<R, String> field) {
-        this(field, FilterLabelPosition.TOP, false);
+    public TextFilter(TableField<?, String> field) {
+        this(
+                field,
+                FilterLabelPosition.TOP,
+                false
+        );
     }
 
-    public <R extends Record> TextFilter(TableField<R, String> field, FilterLabelPosition filterLabelPosition, boolean caseSensitive) {
-        super();
+    public TextFilter(TableField<?, String> field, FilterLabelPosition filterLabelPosition, boolean isCaseSensitive) {
+        this.field = field;
+        this.isCaseSensitive = isCaseSensitive;
+
         setupLabel(field, filterLabelPosition);
-
-        this.conditionSupplier = () -> buildCondition(field);
-        this.caseSensitive = caseSensitive;
-        this.setValueChangeMode(ValueChangeMode.LAZY);
-    }
-
-    private <R extends Record> Condition buildCondition(TableField<R, String> field) {
-        if (StringUtils.isBlank(this.getValue())) {
-            return null;
-        }
-
-        var cleanValue = this.getValue().trim();
-
-        if (caseSensitive) {
-            return field.contains(cleanValue);
-        } else {
-            return field.containsIgnoreCase(cleanValue);
-        }
+        setValueChangeMode(ValueChangeMode.LAZY);
     }
 
     @Override
@@ -51,13 +38,15 @@ public class TextFilter extends TextField
     }
 
     @Override
+    @Nullable
     public Condition getCondition() {
-        return conditionSupplier.get();
-    }
+        if (StringUtils.isBlank(getValue())) {
+            return null;
+        }
 
-    @Override
-    public void clear() {
-        super.clear();
+        var text = getValue().trim();
+
+        return isCaseSensitive ? field.contains(text) : field.containsIgnoreCase(text);
     }
 
 }

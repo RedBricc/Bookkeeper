@@ -22,12 +22,14 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         var user = bookkeeperUserRepository.findByUsernameIgnoreCase(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
         var roles = bookkeeperUserRoleRepository.getRoles(user.getId());
 
         return User.builder()
                 .username(username)
                 .password(user.getPassword())
-                .roles(roles.toArray(new String[0]))
+                .roles(roles.toArray(String[]::new))
                 .build();
     }
+
 }

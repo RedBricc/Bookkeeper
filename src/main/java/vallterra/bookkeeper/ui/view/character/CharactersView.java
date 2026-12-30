@@ -9,7 +9,7 @@ import jakarta.annotation.security.PermitAll;
 import org.jooq.generated.tables.records.VCharacterRecord;
 import vallterra.bookkeeper.ui.MainLayout;
 import vallterra.bookkeeper.ui.component.grid.BookkeeperGridLayout;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import vallterra.bookkeeper.ui.data.GridContext;
 import vallterra.bookkeeper.ui.renderer.text.FormattedTextRenderer;
 import vallterra.bookkeeper.ui.renderer.text.PlusPrefixedNumberTextRenderer;
 
@@ -19,20 +19,28 @@ import static org.jooq.generated.tables.VCharacter.V_CHARACTER;
 @PermitAll
 public class CharactersView extends BookkeeperGridLayout<VCharacterRecord> {
 
-    public CharactersView(ContextAccess contextAccess) {
-        super(V_CHARACTER, contextAccess, "Characters");
+    public CharactersView(GridContext gridContext) {
+        super(
+                V_CHARACTER,
+                gridContext,
+                "Characters"
+        );
         setSizeFull();
 
         configureGrid();
         configureToolbar();
 
         grid().setDetailsVisibleOnClick(false);
-        grid().setItemDetailsRenderer(new ComponentRenderer<>(r -> createDetailsLayout(r, contextAccess)));
+        grid().setItemDetailsRenderer(new ComponentRenderer<>(r -> createDetailsLayout(r, gridContext)));
     }
 
     private void configureGrid() {
         grid().addDetailsToggleColumn(V_CHARACTER.ID, true);
-        grid().addRouteColumn(V_CHARACTER.NAME, V_CHARACTER.ID, CharacterDetailView.class);
+        grid().addRouteColumn(
+                V_CHARACTER.NAME,
+                V_CHARACTER.ID,
+                CharacterDetailView.class
+        );
         grid().addFixedSizeColumn(V_CHARACTER.LEVEL);
         grid().addFixedSizeColumn(V_CHARACTER.MAIN_CLASS, true);
         grid().addFixedSizeColumn(V_CHARACTER.ARMOR_CLASS)
@@ -51,8 +59,15 @@ public class CharactersView extends BookkeeperGridLayout<VCharacterRecord> {
         addActionComponent(newCharacterButton);
     }
 
-    private BookkeeperGridLayout<VCharacterRecord> createDetailsLayout(VCharacterRecord character, ContextAccess contextAccess) {
-        var detailsLayout = new BookkeeperGridLayout<>(V_CHARACTER, contextAccess, "Character details", false, DisplayMode.DETAILS);
+    private BookkeeperGridLayout<VCharacterRecord> createDetailsLayout(VCharacterRecord character,
+                                                                       GridContext gridContext) {
+        var detailsLayout = new BookkeeperGridLayout<>(
+                V_CHARACTER,
+                gridContext,
+                "Character details",
+                false,
+                DisplayMode.DETAILS
+        );
         detailsLayout.setSizeFull();
 
         detailsLayout.grid().addFixedCondition(V_CHARACTER.ID.eq(character.getId()));
@@ -68,4 +83,5 @@ public class CharactersView extends BookkeeperGridLayout<VCharacterRecord> {
 
         return detailsLayout;
     }
+
 }

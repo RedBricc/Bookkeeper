@@ -38,6 +38,8 @@ out/
 .vscode/
 
 ### Generated files ###
+/.vaadin-node-tasks.lock
+/.tmp/
 /vite.generated.ts
 /src/main/bundles/
 *.log
@@ -49,5 +51,6 @@ out/
 /src/main/frontend/generated/
 
 ### Secrets ###
+/.store/
 /devops/
 /etc/

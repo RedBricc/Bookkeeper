@@ -24,23 +24,6 @@ public class BookkeeperUserRoleRepositoryImpl implements BookkeeperUserRoleRepos
     }
 
     @Override
-    public void removeRole(Integer bookkeeperUserId, String role) {
-        db.deleteFrom(BOOKKEEPER_USER_ROLE)
-                .where(BOOKKEEPER_USER_ROLE.BOOKKEEPER_USER_ID.eq(bookkeeperUserId))
-                .and(BOOKKEEPER_USER_ROLE.ROLE.eq(role))
-                .execute();
-    }
-
-    @Override
-    public boolean hasRole(Integer bookkeeperUserId, String role) {
-        return db.fetchExists(
-                db.selectFrom(BOOKKEEPER_USER_ROLE)
-                        .where(BOOKKEEPER_USER_ROLE.BOOKKEEPER_USER_ID.eq(bookkeeperUserId))
-                        .and(BOOKKEEPER_USER_ROLE.ROLE.eq(role))
-        );
-    }
-
-    @Override
     public List<String> getRoles(Integer bookkeeperUserId) {
         return db.select(BOOKKEEPER_USER_ROLE.ROLE)
                 .from(BOOKKEEPER_USER_ROLE)

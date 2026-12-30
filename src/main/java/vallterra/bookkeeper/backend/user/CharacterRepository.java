@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotNull;
 import org.jooq.generated.tables.pojos.Character;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -16,8 +15,6 @@ import java.util.Optional;
  */
 @Validated
 public interface CharacterRepository {
-
-    List<Character> findAll();
 
     Optional<Character> findById(@NotNull Integer id);
 

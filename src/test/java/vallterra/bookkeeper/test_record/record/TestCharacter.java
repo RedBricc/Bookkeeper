@@ -1,16 +1,14 @@
-package vallterra.bookkeeper.test_record.record.Impl;
+package vallterra.bookkeeper.test_record.record;
 
 import org.jooq.DSLContext;
 import org.jooq.Table;
 import org.jooq.TableField;
 import org.jooq.generated.tables.pojos.Character;
 import org.jooq.generated.tables.records.CharacterRecord;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import vallterra.bookkeeper.test_record.factory.JooqTestRecordService;
-import vallterra.bookkeeper.test_record.record.JooqTestRecord;
 
 import static org.jooq.generated.tables.Character.CHARACTER;
 
@@ -18,11 +16,11 @@ import static org.jooq.generated.tables.Character.CHARACTER;
 @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class TestCharacter extends JooqTestRecord<CharacterRecord, Character, Integer, TestCharacter> {
 
-    @Autowired
-    private JooqTestRecordService jooqTestRecordService;
+    private final JooqTestRecordService jooqTestRecordService;
 
-    public TestCharacter(DSLContext db) {
+    public TestCharacter(DSLContext db, JooqTestRecordService jooqTestRecordService) {
         super(db);
+        this.jooqTestRecordService = jooqTestRecordService;
     }
 
     @Override
@@ -40,6 +38,7 @@ public class TestCharacter extends JooqTestRecord<CharacterRecord, Character, In
         return Character.class;
     }
 
+    @Override
     protected CharacterRecord setMinimal(CharacterRecord record) {
         return record
                 .setName("Test character")
@@ -55,12 +54,13 @@ public class TestCharacter extends JooqTestRecord<CharacterRecord, Character, In
                 .setNotes("Test character's notes");
     }
 
+    @Override
     protected CharacterRecord setFull(CharacterRecord record) {
         var wikiUser = jooqTestRecordService.newTestWikiUser();
 
         return setMinimal(record)
                 .setWikiUserId(wikiUser.getId()) // Not all characters have a login
-                .setTools("Brewer’s supplies")
+                .setTools("Brewer's supplies")
                 .setPassivePerception(10)
                 .setPassiveInsight(10)
                 .setInitiative(0)

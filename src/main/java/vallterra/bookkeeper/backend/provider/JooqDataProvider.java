@@ -1,49 +1,48 @@
 package vallterra.bookkeeper.backend.provider;
 
-import com.vaadin.flow.data.provider.*;
+import com.vaadin.flow.data.provider.AbstractBackEndDataProvider;
 import com.vaadin.flow.data.provider.Query;
+import com.vaadin.flow.data.provider.QuerySortOrder;
+import com.vaadin.flow.data.provider.SortDirection;
 import jakarta.annotation.Nullable;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-import org.jooq.*;
+import lombok.RequiredArgsConstructor;
+import org.jooq.Condition;
+import org.jooq.DSLContext;
 import org.jooq.Record;
-import org.springframework.validation.annotation.Validated;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import org.jooq.SortField;
+import org.jooq.Table;
+import org.jooq.TableField;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-/**
- * <p>A lazy Vaadin {@link DataProvider} that fetches data from a jOOQ {@link Table}.
- * It streams only the visible page of rows to the Grid.</p>
- *
- * @param <R> the jOOQ {@link Record} type returned to the Grid
- * @param <F> filter value type (use {@link Void} if you do not support filtering)
- */
-@Slf4j
-@Validated
-public class JooqDataProvider<R extends Record, F>
-        extends AbstractBackEndDataProvider<R, F> {
+import static org.jooq.impl.DSL.noCondition;
+
+@RequiredArgsConstructor
+public class JooqDataProvider<R extends Record, F> extends AbstractBackEndDataProvider<R, F> {
 
     private final DSLContext db;
+
     @Getter
     private final Table<R> table;
-    private final Map<UUID, Condition> conditionMap;
-    private Condition fixedConditions;
 
-    public JooqDataProvider(Table<R> table, ContextAccess contextAccess) {
-        this.db = contextAccess.db();
-        this.table = table;
-        conditionMap = new HashMap<>();
-        fixedConditions = null;
+    private final Map<UUID, Condition> conditionMap = new HashMap<>();
+    private Condition fixedConditions = noCondition();
+
+    public <T> List<T> findDistinctValues(TableField<R, T> field) {
+        return db.selectDistinct(field)
+                .from(table)
+                .fetch(field);
     }
 
     @Override
     protected Stream<R> fetchFromBackEnd(Query<R, F> query) {
         if (query.getFilter().isPresent()) {
-            throw new IllegalArgumentException("Filtering is not supported. Use addCondition() instead.");
+            throw new IllegalArgumentException("Filtering is not supported. Use registerCondition() instead.");
         }
 
         var orderBy = query.getSortOrders().stream()
@@ -56,7 +55,8 @@ public class JooqDataProvider<R extends Record, F>
                 .orderBy(orderBy)
                 .offset(query.getOffset())
                 .limit(query.getLimit())
-                .fetchStream();
+                .fetch()
+                .stream();
     }
 
     @Override
@@ -69,10 +69,11 @@ public class JooqDataProvider<R extends Record, F>
     }
 
     private SortField<?> toSortField(QuerySortOrder order) {
-        Field<?> field = table.field(order.getSorted());
+        var field = table.field(order.getSorted());
         if (field == null) {
             throw new IllegalArgumentException("Field " + order.getSorted() + " not found");
         }
+
         return order.getDirection() == SortDirection.DESCENDING ? field.desc() : field.asc();
     }
 
@@ -85,7 +86,7 @@ public class JooqDataProvider<R extends Record, F>
      * @return a unique identifier for the condition that can be used to update or remove it later
      */
     public UUID registerCondition(@Nullable Condition condition) {
-        UUID id = UUID.randomUUID();
+        var id = UUID.randomUUID();
 
         if (condition != null) {
             conditionMap.put(id, condition);
@@ -125,9 +126,10 @@ public class JooqDataProvider<R extends Record, F>
     /**
      * Clears all conditions and optionally refreshes the data.
      */
-    public void clearConditions(boolean refresh) {
+    public void clearConditions(boolean shouldRefresh) {
         conditionMap.clear();
-        if (refresh) {
+
+        if (shouldRefresh) {
             refreshAll();
         }
     }
@@ -150,16 +152,17 @@ public class JooqDataProvider<R extends Record, F>
      * @param condition the fixed condition to set
      */
     public void addFixedCondition(Condition condition) {
-        this.fixedConditions = fixedConditions == null ? condition : fixedConditions.and(condition);
+        fixedConditions = fixedConditions.and(condition);
     }
 
     /**
      * Clear all fixed conditions and optionally refresh the data.
      * This will not affect the conditions registered with {@link #registerCondition(Condition)}.
      */
-    public void clearFixedConditions(boolean refresh) {
-        this.fixedConditions = null;
-        if (refresh) {
+    public void clearFixedConditions(boolean shouldRefresh) {
+        fixedConditions = noCondition();
+
+        if (shouldRefresh) {
             refreshAll();
         }
     }

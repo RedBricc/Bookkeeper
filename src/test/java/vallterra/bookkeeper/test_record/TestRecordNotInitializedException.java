@@ -9,8 +9,4 @@ public class TestRecordNotInitializedException extends RuntimeException {
         super("Test record has not been initialized.");
     }
 
-    public TestRecordNotInitializedException(String message) {
-        super(message);
-    }
-
 }

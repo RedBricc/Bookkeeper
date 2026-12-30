@@ -1,269 +1,186 @@
 package vallterra.bookkeeper.backend.provider;
 
 import com.vaadin.flow.data.provider.Query;
-import org.jooq.Condition;
+import com.vaadin.flow.data.provider.QuerySortOrder;
+import com.vaadin.flow.data.provider.SortDirection;
+import lombok.RequiredArgsConstructor;
 import org.jooq.generated.tables.records.CharacterRecord;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.BadSqlGrammarException;
-import vallterra.bookkeeper.abstarct.AbstractDatabaseIntegrationTest;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.test_record.factory.JooqTestRecordService;
+import vallterra.bookkeeper.ui.data.GridContext;
 
+import java.util.List;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.jooq.generated.tables.Character.CHARACTER;
 import static org.jooq.generated.tables.WikiUser.WIKI_USER;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-@SpringBootTest
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 class JooqDataProviderTest extends AbstractDatabaseIntegrationTest {
 
-    @Autowired
-    private ContextAccess contextAccess;
-
+    private final JooqTestRecordService jooqTestRecordService;
+    private final GridContext gridContext;
     private JooqDataProvider<CharacterRecord, Void> dataProvider;
+    private int refreshCount;
 
     @BeforeEach
     void setUp() {
-        dataProvider = spy(new JooqDataProvider<>(CHARACTER, contextAccess));
+        dataProvider = gridContext.createDataProvider(CHARACTER);
+        refreshCount = 0;
+        dataProvider.addDataProviderListener(_ -> refreshCount++);
     }
 
     @Test
-    void testConstructorInitialization() {
-        assertNotNull(dataProvider);
-        assertEquals(CHARACTER, dataProvider.getTable());
-        assertFalse(dataProvider.hasConditions());
+    void startsWithoutFilters() {
+        assertThat(dataProvider.getTable()).isEqualTo(CHARACTER);
+        assertThat(dataProvider.hasConditions()).isFalse();
     }
 
     @Test
-    void testRegisterCondition() {
-        var character = testRecordService.newTestCharacter();
-        Condition condition = CHARACTER.ID.eq(character.getId());
+    void registersWithoutRefreshing() {
+        var character = jooqTestRecordService.newTestCharacter();
+        var id = dataProvider.registerCondition(CHARACTER.ID.eq(character.getId()));
 
-        UUID conditionUuid = dataProvider.registerCondition(condition);
-
-        assertNotNull(conditionUuid);
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .allMatch(record -> record.getId().equals(character.getId()))
-        );
+        assertThat(id).isNotNull();
+        assertThat(dataProvider.hasConditions()).isTrue();
+        assertThat(ids()).containsExactly(character.getId());
+        assertThat(refreshCount).isZero();
     }
 
     @Test
-    void testRegisterNullCondition() {
-        UUID id = dataProvider.registerCondition(null);
+    void reservesAnEmptyFilterWithoutRestrictingRows() {
+        var id = dataProvider.registerCondition(null);
 
-        assertNotNull(id);
-        assertFalse(dataProvider.hasConditions());
+        assertThat(id).isNotNull();
+        assertThat(dataProvider.hasConditions()).isFalse();
+        assertThat(refreshCount).isZero();
     }
 
     @Test
-    void testApplyCondition() {
-        var character1 = testRecordService
-                .newTestCharacter()
-                .update(c -> c.setLevel(4)
-                        .setInitiative(3));
-        var character2 = testRecordService
-                .newTestCharacter()
-                .update(c -> c.setLevel(5)
-                        .setInitiative(5));
+    void replacesThePreviousConditionAndRefreshesOnce() {
+        var first = jooqTestRecordService.newTestCharacter().update(c -> c.setLevel(4).setInitiative(3));
+        var second = jooqTestRecordService.newTestCharacter().update(c -> c.setLevel(5).setInitiative(5));
+        dataProvider.addFixedCondition(CHARACTER.ID.in(first.getId(), second.getId()));
+        var id = dataProvider.registerCondition(CHARACTER.LEVEL.eq(4));
 
-        Condition condition1 = CHARACTER.LEVEL.ge(4);
-        Condition condition2 = CHARACTER.INITIATIVE.ge(5);
+        assertThat(ids()).containsExactly(first.getId());
 
-        UUID id = dataProvider.registerCondition(condition1);
+        dataProvider.applyCondition(id, CHARACTER.INITIATIVE.ge(5));
 
-        assertTrue(dataProvider.hasConditions());
-        assertEquals(2, dataProvider.fetchFromBackEnd(new Query<>())
-                .filter(record -> record.getId().equals(character1.getId())
-                        || record.getId().equals(character2.getId()))
-                .count());
-
-        dataProvider.applyCondition(id, condition2);
-
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .allMatch(record -> record.getId().equals(character2.getId()))
-        );
-
-        verify(dataProvider).refreshAll();
+        assertThat(dataProvider.hasConditions()).isTrue();
+        assertThat(ids()).containsExactly(second.getId());
+        assertThat(refreshCount).isOne();
     }
 
     @Test
-    void testRemoveCondition() {
-        var character1 = testRecordService.newTestCharacter();
-        var character2 = testRecordService.newTestCharacter();
+    void removesOneFilterAndRefreshes() {
+        var first = jooqTestRecordService.newTestCharacter();
+        var second = jooqTestRecordService.newTestCharacter();
+        var id = dataProvider.registerCondition(CHARACTER.ID.eq(first.getId()));
 
-        Condition condition = CHARACTER.ID.eq(character1.getId());
-        UUID id = dataProvider.registerCondition(condition);
-
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .allMatch(record -> record.getId().equals(character1.getId()))
-        );
+        assertThat(ids()).containsExactly(first.getId());
 
         dataProvider.removeCondition(id);
 
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character1.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
-
-        verify(dataProvider).refreshAll();
+        assertThat(dataProvider.hasConditions()).isFalse();
+        assertThat(ids()).contains(first.getId(), second.getId());
+        assertThat(refreshCount).isOne();
     }
 
     @Test
-    void testClearConditions() {
-        var character1 = testRecordService.newTestCharacter();
-        var character2 = testRecordService.newTestCharacter();
+    void clearsConditionsWithOptionalRefresh() {
+        var character = jooqTestRecordService.newTestCharacter();
+        dataProvider.registerCondition(CHARACTER.ID.ne(character.getId()));
+        assertThat(ids()).doesNotContain(character.getId());
 
-        dataProvider.registerCondition(CHARACTER.ID.eq(character1.getId()));
-        dataProvider.registerCondition(CHARACTER.ID.eq(character2.getId()));
+        dataProvider.clearConditions(false);
 
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .noneMatch(record -> record.getId().equals(character1.getId())
-                        || record.getId().equals(character2.getId()))
-        );
+        assertThat(dataProvider.hasConditions()).isFalse();
+        assertThat(ids()).contains(character.getId());
+        assertThat(refreshCount).isZero();
 
         dataProvider.clearConditions();
-
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character1.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
-
-        verify(dataProvider).refreshAll();
+        assertThat(refreshCount).isOne();
     }
 
     @Test
-    void testAddFixedCondition() {
-        var character = testRecordService.newTestCharacter();
-
-        Condition fixedCondition = CHARACTER.ID.isDistinctFrom(character.getId());
-
-        dataProvider.addFixedCondition(fixedCondition);
-
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .noneMatch(record -> record.getId().equals(character.getId()))
-        );
-        verify(dataProvider, never()).refreshAll();
+    void clearingRegularFiltersKeepsFixedConditions() {
+        var character = jooqTestRecordService.newTestCharacter();
+        dataProvider.addFixedCondition(CHARACTER.ID.ne(character.getId()));
+        assertThat(dataProvider.hasConditions()).isFalse();
 
         dataProvider.clearConditions();
 
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .noneMatch(record -> record.getId().equals(character.getId()))
-        );
-        verify(dataProvider).refreshAll();
+        assertThat(ids()).doesNotContain(character.getId());
+        assertThat(refreshCount).isOne();
 
         dataProvider.clearFixedConditions(false);
 
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character.getId()))
-        );
-        verify(dataProvider, atMostOnce()).refreshAll();
+        assertThat(ids()).contains(character.getId());
+        assertThat(refreshCount).isOne();
 
         dataProvider.clearFixedConditions(true);
-
-        verify(dataProvider, times(2)).refreshAll();
+        assertThat(refreshCount).isEqualTo(2);
     }
 
     @Test
-    void testMultipleConditions() {
-        var character1 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(1));
-        var character2 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(4));
-        var character3 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(10));
-
-        dataProvider.registerCondition(CHARACTER.LEVEL.ge(3));
-        dataProvider.registerCondition(CHARACTER.LEVEL.le(7));
-
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                        .allMatch(record -> record.getLevel() >= 3 && record.getLevel() <= 7)
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .noneMatch(record -> character1.getId().equals(record.getId())
-                        || character3.getId().equals(record.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
-
-        dataProvider.clearConditions();
-        assertFalse(dataProvider.hasConditions());
-
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character1.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character3.getId()))
-        );
-    }
-
-    @Test
-    void testFixedConditionsWithRegularConditions() {
-        var character1 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(1));
-        var character2 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(4));
-        var character3 = testRecordService.newTestCharacter()
-                .update(c -> c.setLevel(10));
-
+    void combinesFiltersAndCountsTheSameRowsBeforePagination() {
+        var low = jooqTestRecordService.newTestCharacter().update(c -> c.setLevel(1));
+        var middle = jooqTestRecordService.newTestCharacter().update(c -> c.setLevel(4));
+        var high = jooqTestRecordService.newTestCharacter().update(c -> c.setLevel(10));
+        dataProvider.addFixedCondition(CHARACTER.ID.in(List.of(
+                low.getId(),
+                middle.getId(),
+                high.getId()
+        )));
         dataProvider.addFixedCondition(CHARACTER.LEVEL.le(7));
         dataProvider.registerCondition(CHARACTER.LEVEL.ge(3));
+        dataProvider.registerCondition(CHARACTER.LEVEL.lt(10));
 
-        assertTrue(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .allMatch(record -> record.getLevel() >= 3 && record.getLevel() <= 7)
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .noneMatch(record -> character1.getId().equals(record.getId())
-                        || character3.getId().equals(record.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
+        assertThat(ids()).containsExactly(middle.getId());
+        assertThat(dataProvider.size(new Query<>())).isOne();
 
         dataProvider.clearConditions();
+        var page = new Query<CharacterRecord, Void>(
+                1,
+                1,
+                List.of(new QuerySortOrder(CHARACTER.LEVEL.getName(), SortDirection.DESCENDING)),
+                null,
+                null
+        );
 
-        assertFalse(dataProvider.hasConditions());
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character1.getId()))
-        );
-        assertTrue(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character2.getId()))
-        );
-        assertFalse(dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId().equals(character3.getId()))
-        );
+        assertThat(dataProvider.size(page)).isEqualTo(2);
+        assertThat(dataProvider.fetch(page)).extracting(CharacterRecord::getId).containsExactly(low.getId());
+        assertThat(ids()).containsExactlyInAnyOrder(low.getId(), middle.getId());
     }
 
     @Test
-    void testInvalidField() {
+    void offersDistinctChoicesIndependentOfActiveFilters() {
+        var name = UUID.randomUUID().toString();
+        jooqTestRecordService.newTestCharacter().update(c -> c.setName(name));
+        jooqTestRecordService.newTestCharacter().update(c -> c.setName(name));
+        dataProvider.registerCondition(CHARACTER.NAME.ne(name));
+
+        assertThat(dataProvider.findDistinctValues(CHARACTER.NAME)).containsOnlyOnce(name);
+    }
+
+    @Test
+    void rejectsConditionsForAnUnrelatedTable() {
         dataProvider.registerCondition(WIKI_USER.ID.isNotNull());
 
-        assertTrue(dataProvider.hasConditions());
-        assertThrows(BadSqlGrammarException.class, () -> dataProvider.fetchFromBackEnd(new Query<>())
-                .anyMatch(record -> record.getId() != null), "Fetching from a different table should throw an exception");
+        assertThrows(BadSqlGrammarException.class, this::ids);
     }
+
+    private List<Integer> ids() {
+        return dataProvider.fetch(new Query<>())
+                .map(CharacterRecord::getId)
+                .toList();
+    }
+
 }

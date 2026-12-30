@@ -1,16 +1,13 @@
 package vallterra.bookkeeper.ui.component;
 
+import jakarta.annotation.Nullable;
+
+import java.util.Objects;
+
 public class VallterraExternalLink extends ExternalLink {
 
-    public VallterraExternalLink(String path) {
-        this(path, "https://vallterra.wiki");
-    }
-
-    public VallterraExternalLink(String path, String urlBase) {
-        super(urlBase + path);
-
-        setText(path);
-        setTarget("_blank");
+    public VallterraExternalLink(@Nullable String path, String prefix) {
+        super(Objects.toString(path, ""), "https://vallterra.wiki" + prefix);
     }
 
 }

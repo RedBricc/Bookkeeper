@@ -10,8 +10,6 @@ import java.util.Optional;
 @Validated
 public interface AdventureRepository {
 
-    List<Adventure> findAll();
-
     Optional<Adventure> findById(@NotNull Integer id);
 
     Adventure save(@NotNull Adventure adventure);

@@ -12,7 +12,7 @@ import org.jooq.generated.tables.records.VAdventureRecord;
 import org.jooq.generated.tables.records.VQuestRecord;
 import vallterra.bookkeeper.ui.MainLayout;
 import vallterra.bookkeeper.ui.component.grid.BookkeeperGridLayout;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import vallterra.bookkeeper.ui.data.GridContext;
 import vallterra.bookkeeper.ui.view.adventure.AdventureDetailView;
 import vallterra.bookkeeper.ui.view.points.PointRewardsView;
 
@@ -25,29 +25,35 @@ import static org.jooq.generated.tables.VQuest.V_QUEST;
 @PermitAll
 public class QuestsView extends BookkeeperGridLayout<VQuestRecord> {
 
-    public QuestsView(ContextAccess contextAccess) {
-        super(V_QUEST, contextAccess, "Quests");
+    public QuestsView(GridContext gridContext) {
+        super(
+                V_QUEST,
+                gridContext,
+                "Quests"
+        );
         setSizeFull();
 
         configureGrid();
         configureToolbar();
 
         grid().setDetailsVisibleOnClick(false);
-        grid().setItemDetailsRenderer(new ComponentRenderer<>(r -> createDetailsLayout(r, contextAccess)));
+        grid().setItemDetailsRenderer(new ComponentRenderer<>(r -> createDetailsLayout(r, gridContext)));
         grid().setPartNameGenerator(quest -> {
             if (quest.getCompletedAt() != null) {
                 return "completed";
-            } else if (quest.getAdventureCount() != null) {
-                return "started";
-            } else {
-                return "not-started";
             }
+
+            return quest.getAdventureCount() == null ? "not-started" : "started";
         });
     }
 
     private void configureGrid() {
         var idColumn = grid().addDetailsToggleColumn(V_QUEST.ID, true);
-        grid().addRouteColumn(V_QUEST.NAME, V_QUEST.ID, QuestDetailView.class);
+        grid().addRouteColumn(
+                V_QUEST.NAME,
+                V_QUEST.ID,
+                QuestDetailView.class
+        );
         grid().addColumn(V_QUEST.LOCATION, true); // TODO: Add location view link
         grid().addFixedSizeColumn(V_QUEST.DIFFICULTY, true).setWidth("100px");
         grid().addFixedSizeColumn(V_QUEST.ADVENTURE_COUNT);
@@ -65,13 +71,23 @@ public class QuestsView extends BookkeeperGridLayout<VQuestRecord> {
         addActionComponent(newQuestButton);
     }
 
-    private BookkeeperGridLayout<VAdventureRecord> createDetailsLayout(VQuestRecord quest, ContextAccess contextAccess) {
-        var detailsLayout = new BookkeeperGridLayout<>(V_ADVENTURE, contextAccess, "Adventures", false, DisplayMode.DETAILS);
+    private BookkeeperGridLayout<VAdventureRecord> createDetailsLayout(VQuestRecord quest, GridContext gridContext) {
+        var detailsLayout = new BookkeeperGridLayout<>(
+                V_ADVENTURE,
+                gridContext,
+                "Adventures",
+                false,
+                DisplayMode.DETAILS
+        );
         detailsLayout.setSizeFull();
 
         detailsLayout.grid().addFixedCondition(V_ADVENTURE.QUEST_ID.eq(quest.getId()));
 
-        detailsLayout.grid().addRouteColumn(V_ADVENTURE.CREATED_AT, V_ADVENTURE.ID, AdventureDetailView.class);
+        detailsLayout.grid().addRouteColumn(
+                V_ADVENTURE.CREATED_AT,
+                V_ADVENTURE.ID,
+                AdventureDetailView.class
+        );
         detailsLayout.grid().addFixedSizeColumn(V_ADVENTURE.PARTY_SIZE);
         detailsLayout.grid().addTextAreaColumn(V_ADVENTURE.NOTES);
         detailsLayout.grid().addVallterraLinkColumn(V_ADVENTURE.SLUG, "/adventure/").setHeader("Wiki Link");
@@ -79,4 +95,5 @@ public class QuestsView extends BookkeeperGridLayout<VQuestRecord> {
 
         return detailsLayout;
     }
+
 }

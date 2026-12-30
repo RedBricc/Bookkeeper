@@ -1,57 +1,60 @@
 package vallterra.bookkeeper.backend.debounce;
 
-import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.TaskScheduler;
 
 import java.time.Duration;
 import java.util.Objects;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
 
-/**
- * General-purpose debouncer.
- * First call runs immediately.  While {@code delay} is passing, every new
- * call replaces the pending one.  When the delay expires the last call is
- * executed.
- * <p>
- * Thread-safe – can be shared by several components.
- * </p>
- */
+/** Run the first change immediately and the latest change after the quiet period. */
+@RequiredArgsConstructor
 public final class Debouncer {
 
-    private static final ScheduledExecutorService EXEC =
-            Executors.newScheduledThreadPool(1, Thread.ofVirtual().name("debounce-%d").factory());
-
+    private final TaskScheduler taskScheduler;
     private final Duration delay;
-    private final AtomicReference<ScheduledFuture<?>> pending = new AtomicReference<>();
 
-    public Debouncer(@NotNull Duration delay) {
-        this.delay = Objects.requireNonNull(delay);
-    }
+    private ScheduledFuture<?> pending;
+    private long revision;
 
-    public void call(@NotNull Runnable task) {
+    public void call(Runnable task) {
         Objects.requireNonNull(task);
 
-        if (pending.get() == null) {
+        if (scheduleLatest(task)) {
             task.run();
-        }
-
-        ScheduledFuture<?> next = EXEC.schedule(() -> {
-            pending.set(null);
-            task.run();
-        }, delay.toMillis(), TimeUnit.MILLISECONDS);
-
-        ScheduledFuture<?> prev = pending.getAndSet(next);
-        if (prev != null) {
-            prev.cancel(false);
         }
     }
 
-    public void cancel() {
-        ScheduledFuture<?> f = pending.getAndSet(null);
-        if (f != null) f.cancel(false);
+    private synchronized boolean scheduleLatest(Runnable task) {
+        var shouldRunImmediately = pending == null;
+        cancel();
+
+        var scheduledRevision = revision;
+        var deadline = taskScheduler.getClock().instant().plus(delay);
+        pending = taskScheduler.schedule(() -> runLatest(scheduledRevision, task), deadline);
+
+        return shouldRunImmediately;
+    }
+
+    private void runLatest(long scheduledRevision, Runnable task) {
+        synchronized (this) {
+            // Cancellation can race with a callback that the scheduler has already dispatched.
+            if (scheduledRevision != revision) {
+                return;
+            }
+
+            pending = null;
+        }
+
+        task.run();
+    }
+
+    public synchronized void cancel() {
+        revision++;
+        if (pending != null) {
+            pending.cancel(false);
+            pending = null;
+        }
     }
 
 }

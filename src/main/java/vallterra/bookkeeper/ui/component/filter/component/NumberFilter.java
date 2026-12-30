@@ -3,34 +3,29 @@ package vallterra.bookkeeper.ui.component.filter.component;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.textfield.NumberField;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import jakarta.annotation.Nullable;
 import org.jooq.Condition;
-import org.jooq.Record;
 import org.jooq.TableField;
 import vallterra.bookkeeper.ui.component.filter.FilterComponent;
 import vallterra.bookkeeper.ui.component.filter.FilterLabelPosition;
 
-import java.util.function.Supplier;
+import static org.jooq.impl.DSL.val;
 
 public class NumberFilter extends NumberField
         implements FilterComponent<NumberField, Double> {
 
-    private final Supplier<Condition> conditionSupplier;
+    private final TableField<?, ? extends Number> field;
 
-    public <R extends Record, V extends Number> NumberFilter(TableField<R, V> field) {
+    public NumberFilter(TableField<?, ? extends Number> field) {
         this(field, FilterLabelPosition.TOP);
     }
 
-    @SuppressWarnings("unchecked")
-    public <R extends Record, V extends Number> NumberFilter(TableField<R, V> field, FilterLabelPosition filterLabelPosition) {
-        super();
-
+    public NumberFilter(TableField<?, ? extends Number> field, FilterLabelPosition filterLabelPosition) {
+        this.field = field;
         setupLabel(field, filterLabelPosition);
-        this.setTooltipText("Enter a number to filter by (inclusive)");
-
-        this.conditionSupplier = () -> this.getValue() == null ? null : field.eq((V) this.getValue());
-        this.setValueChangeMode(ValueChangeMode.LAZY);
-
-        this.setMinWidth("40px");
+        setTooltipText("Enter a number to filter by (inclusive)");
+        setValueChangeMode(ValueChangeMode.LAZY);
+        setMinWidth("40px");
     }
 
     @Override
@@ -39,13 +34,13 @@ public class NumberFilter extends NumberField
     }
 
     @Override
+    @Nullable
     public Condition getCondition() {
-        return conditionSupplier.get();
+        return getValue() == null ? null : equalTo(field, getValue());
     }
 
-    @Override
-    public void clear() {
-        super.clear();
+    private <N extends Number> Condition equalTo(TableField<?, N> field, Double value) {
+        return field.eq(val(value, field));
     }
 
 }

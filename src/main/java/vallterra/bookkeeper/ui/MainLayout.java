@@ -24,12 +24,12 @@ import vallterra.bookkeeper.ui.view.quest.QuestsView;
 
 public class MainLayout extends AppLayout {
 
-    private final transient AuthenticationContext authContext;
+    private final transient AuthenticationContext authenticationContext;
     private final SplitLayout contentLayout;
     private Component content;
 
-    public MainLayout(AuthenticationContext authContext) {
-        this.authContext = authContext;
+    public MainLayout(AuthenticationContext authenticationContext) {
+        this.authenticationContext = authenticationContext;
 
         buildNavbar();
 
@@ -42,7 +42,7 @@ public class MainLayout extends AppLayout {
     }
 
     @Override
-    public void setContent(Component content) {
+    public void setContent(@Nullable Component content) {
         var splitterPosition = contentLayout.getSplitterPosition();
 
         removeContent();
@@ -64,7 +64,7 @@ public class MainLayout extends AppLayout {
     }
 
     private void buildNavbar() {
-        var user = authContext.getAuthenticatedUser(UserDetails.class);
+        var user = authenticationContext.getAuthenticatedUser(UserDetails.class);
 
         var headerContainer = new HorizontalLayout();
         headerContainer.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
@@ -72,12 +72,16 @@ public class MainLayout extends AppLayout {
         headerContainer.setPadding(true);
         headerContainer.setWidthFull();
 
-        headerContainer.add(getTitleContainer(), getPages(), getUserContainer(user.orElse(null)));
+        headerContainer.add(
+                getTitleContainer(),
+                getPages(),
+                getUserContainer(user.orElse(null))
+        );
 
         addToNavbar(headerContainer);
     }
 
-    private static HorizontalLayout getTitleContainer() {
+    private HorizontalLayout getTitleContainer() {
         var bookIcon = VaadinIcon.BOOK.create();
         bookIcon.getStyle().setFontSize("1.25rem");
 
@@ -94,10 +98,26 @@ public class MainLayout extends AppLayout {
         pages.setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
         pages.getStyle().set("flex", "1");
 
-        pages.add(new SideNavItem("Home", HomeView.class, VaadinIcon.HOME.create()));
-        pages.add(new SideNavItem("Quests", QuestsView.class, VaadinIcon.ROAD.create()));
-        pages.add(new SideNavItem("Characters", CharactersView.class, VaadinIcon.USERS.create()));
-        pages.add(new SideNavItem("Rewards", PointRewardsView.class, VaadinIcon.TROPHY.create()));
+        pages.add(new SideNavItem(
+                "Home",
+                HomeView.class,
+                VaadinIcon.HOME.create()
+        ));
+        pages.add(new SideNavItem(
+                "Quests",
+                QuestsView.class,
+                VaadinIcon.ROAD.create()
+        ));
+        pages.add(new SideNavItem(
+                "Characters",
+                CharactersView.class,
+                VaadinIcon.USERS.create()
+        ));
+        pages.add(new SideNavItem(
+                "Rewards",
+                PointRewardsView.class,
+                VaadinIcon.TROPHY.create()
+        ));
 
         return pages;
     }
@@ -107,7 +127,7 @@ public class MainLayout extends AppLayout {
 
         if (user != null) {
             var loggedUser = new Span(user.getUsername());
-            var logout = new Button("Logout", _ -> this.authContext.logout());
+            var logout = new Button("Logout", _ -> this.authenticationContext.logout());
             logout.addThemeVariants(ButtonVariant.LUMO_CONTRAST);
 
             userContainer.add(loggedUser, logout);

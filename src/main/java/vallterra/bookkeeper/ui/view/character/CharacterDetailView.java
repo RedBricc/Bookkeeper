@@ -2,6 +2,7 @@ package vallterra.bookkeeper.ui.view.character;
 
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.router.BeforeEvent;
@@ -10,21 +11,23 @@ import com.vaadin.flow.router.OptionalParameter;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.SpringComponent;
 import com.vaadin.flow.spring.annotation.UIScope;
+import jakarta.annotation.Nullable;
 import jakarta.annotation.security.PermitAll;
 import lombok.RequiredArgsConstructor;
 import org.jooq.generated.tables.pojos.Character;
 import org.jooq.generated.tables.records.VCharacterAdventureRecord;
-import vallterra.bookkeeper.backend.adventure.CharacterAdventureRepository;
 import vallterra.bookkeeper.backend.user.CharacterRepository;
 import vallterra.bookkeeper.backend.user.VallterraUserRepository;
 import vallterra.bookkeeper.backend.user.WikiUserRepository;
 import vallterra.bookkeeper.ui.MainLayout;
-import vallterra.bookkeeper.ui.component.ExternalLink;
 import vallterra.bookkeeper.ui.component.LabeledFormItem;
 import vallterra.bookkeeper.ui.component.ReadOnlyTextarea;
+import vallterra.bookkeeper.ui.component.VallterraExternalLink;
 import vallterra.bookkeeper.ui.component.grid.BookkeeperGridLayout;
-import vallterra.bookkeeper.ui.data.ContextAccess;
+import vallterra.bookkeeper.ui.data.GridContext;
 import vallterra.bookkeeper.ui.view.adventure.AdventureDetailView;
+
+import java.util.Optional;
 
 import static org.jooq.generated.tables.VCharacterAdventure.V_CHARACTER_ADVENTURE;
 
@@ -35,20 +38,16 @@ import static org.jooq.generated.tables.VCharacterAdventure.V_CHARACTER_ADVENTUR
 @Route(value = "character", layout = MainLayout.class)
 public class CharacterDetailView extends VerticalLayout implements HasUrlParameter<Integer> {
 
-    private final ContextAccess contextAccess;
+    private final GridContext gridContext;
     private final CharacterRepository characterRepository;
     private final WikiUserRepository wikiUserRepository;
     private final VallterraUserRepository vallterraUserRepository;
-    private final CharacterAdventureRepository characterAdventureRepository;
 
     @Override
-    public void setParameter(BeforeEvent event, @OptionalParameter Integer characterId) {
+    public void setParameter(BeforeEvent event, @OptionalParameter @Nullable Integer characterId) {
         removeAll();
-        build(characterId);
-    }
 
-    private void build(final Integer characterId) {
-        var maybeCharacter = characterRepository.findById(characterId);
+        var maybeCharacter = Optional.ofNullable(characterId).flatMap(characterRepository::findById);
 
         if (maybeCharacter.isEmpty()) {
             add(new H2("Character not found"));
@@ -64,7 +63,8 @@ public class CharacterDetailView extends VerticalLayout implements HasUrlParamet
         add(tabs);
 
         tabs.add("Character", buildCharacterTab(character));
-        tabs.add("Wiki User", buildUserTab(character.getWikiUserId()));
+        var wikiUserId = character.getWikiUserId();
+        tabs.add("Wiki User", wikiUserId == null ? new Span("No wiki user") : buildUserTab(wikiUserId));
         tabs.add("Adventures", buildAdventuresTab(character));
     }
 
@@ -73,7 +73,7 @@ public class CharacterDetailView extends VerticalLayout implements HasUrlParamet
         detailsLayout.setHeightFull();
         detailsLayout.getStyle().setMaxWidth("700px");
 
-        detailsLayout.add(new LabeledFormItem("Wiki page", new ExternalLink(character.getSlug(), "https://vallterra.wiki/profile?character=")), 2);
+        detailsLayout.add(new LabeledFormItem("Wiki page", new VallterraExternalLink(character.getSlug(), "/profile?character=")), 2);
         detailsLayout.add(new LabeledFormItem("Name", character.getName()), 1);
         detailsLayout.add(new LabeledFormItem("Short Name", character.getShortName()), 1);
 
@@ -119,12 +119,20 @@ public class CharacterDetailView extends VerticalLayout implements HasUrlParamet
     }
 
     private BookkeeperGridLayout<VCharacterAdventureRecord> buildAdventuresTab(Character character) {
-        var gridLayout = new BookkeeperGridLayout<>(V_CHARACTER_ADVENTURE, contextAccess, "Character Adventures");
+        var gridLayout = new BookkeeperGridLayout<>(
+                V_CHARACTER_ADVENTURE,
+                gridContext,
+                "Character Adventures"
+        );
         var grid = gridLayout.grid();
 
         grid.addFixedSizeColumn(V_CHARACTER_ADVENTURE.ID);
         grid.addColumn(V_CHARACTER_ADVENTURE.IN_PARTY);
-        grid.addRouteColumn(V_CHARACTER_ADVENTURE.SLUG, V_CHARACTER_ADVENTURE.ADVENTURE_ID, AdventureDetailView.class);
+        grid.addRouteColumn(
+                V_CHARACTER_ADVENTURE.SLUG,
+                V_CHARACTER_ADVENTURE.ADVENTURE_ID,
+                AdventureDetailView.class
+        );
         grid.addTextAreaColumn(V_CHARACTER_ADVENTURE.NOTES);
         grid.addFixedCondition(V_CHARACTER_ADVENTURE.CHARACTER_ID.eq(character.getId()));
 
