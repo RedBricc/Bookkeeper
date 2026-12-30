@@ -1,0 +1,5 @@
+# Gromli Stonefoot
+
+Gromli Stonefoot is a retired guard who knows legends about the [Forbidden City](../locations/ForbiddenCity.md). He is a grizzled old dwarf with a long white beard and a missing eye. Gromli is a master storyteller and can often be found in the taverns of [Eldoor](../Eldoor.md), regaling patrons with tales of the city’s past. He is a font of knowledge about the history of [Eldoor](../Eldoor.md) and the surrounding area.
+
+Gromli is a proud dwarf who served the city faithfully for many years before retiring to a quiet life of storytelling. He is fiercely loyal to [Eldoor](../Eldoor.md) and will do whatever it takes to protect the city from harm. Gromli is a respected figure in [Eldoor](../Eldoor.md) and is often sought out for his expertise on matters of history and legend.

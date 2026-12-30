@@ -1,0 +1,4 @@
+# Borin Stonefoot
+Borin Stonefoot is the second barber at Bristlebeard's Barber, working alongside [Grimm Bristlebeard](GrimmBristlebeard.md). Borin brings his own unique style and technique to the shop, providing a variety of grooming options for their diverse clientele. Known for his steady hand and calm presence, Borin has a knack for dealing with even the most unruly of beards and hair.
+
+Unlike his partner, Borin is more laid-back and approachable, often engaging customers in friendly banter and sharing tales of the city's history. This balance between the two barbers has made Bristlebeard's Barber a popular destination for those seeking both quality haircuts and a welcoming atmosphere. Borin's patience and genuine interest in people are evident in every interaction, making him a favorite among regulars.

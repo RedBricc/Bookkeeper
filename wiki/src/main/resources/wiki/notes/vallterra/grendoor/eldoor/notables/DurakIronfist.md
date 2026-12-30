@@ -1,0 +1,4 @@
+# Durak Ironfist
+Durak Ironfist of the [Ironfist Guard](../organizations/IronfistGuard.md) is a stout and imposing figure, even by dwarven standards, with a weathered face that speaks of countless battles and long years of service. His deep-set eyes are as sharp and calculating as the steel of his signature war axe, which hangs at his side at all times. His beard, a deep auburn streaked with silver, is immaculately braided and adorned with iron clasps shaped like the insignia of the Ironfist Guard. He wears a battered yet meticulously maintained suit of chainmail.
+
+A veteran of more skirmishes than he cares to recount, Durak is known for his gruff demeanor, sharp tongue, and a remarkable tolerance for nonsense, a trait honed through years of dealing with unruly adventurers and eccentric travelers.

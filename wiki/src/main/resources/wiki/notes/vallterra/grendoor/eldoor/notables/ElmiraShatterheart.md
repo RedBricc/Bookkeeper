@@ -1,0 +1,6 @@
+# Elmira Shatterheart
+Elmira is the knowledgeable and enigmatic proprietor of [Elmira's Emporium](../locations/ElmirasEmporium.md). With long, flowing silver hair and piercing green eyes, she has an aura of wisdom and mystery about her. Elmira is an expert alchemist, having spent decades mastering her craft and gathering rare ingredients from all over the world.
+
+Born into poverty, Elmira discovered her talent for alchemy at a young age and dedicated herself to honing her skills. Over the years, she has built a reputation as one of the most skilled alchemists in [Eldoor](../Eldoor.md), with a keen eye for rare and exotic ingredients. Her shop, [Elmira's Emporium](../locations/ElmirasEmporium.md), is a haven for potion makers and alchemists seeking unique components for their creations.
+
+Elmira is not one for idle chatter, preferring to focus on her work and the needs of her customers. She has a meticulous nature and pays great attention to detail, ensuring that every ingredient in her shop is of the highest quality. She occasionally takes on apprentices, sharing her extensive knowledge with those who show genuine passion and dedication to the art of alchemy.

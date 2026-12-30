@@ -1,0 +1,2 @@
+# Crusty's Cakes
+Located in the [Boiler District](../districts/TheBoilerDistrict.md), Crusty's Cakes is a beloved bakery known for its savory pies and pastries. The bakery has a warm, inviting atmosphere, with the smell of freshly baked goods wafting through the air. A variety of pies, pastries, and other baked treats draw in customers throughout the day, making the place quite busy. The bakery is run by [Crusty](../notables/Crusty.md), a baker with a knack for creating delicious and hearty baked goods that keep the townsfolk coming back for more.

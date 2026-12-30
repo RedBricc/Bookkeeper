@@ -1,0 +1,4 @@
+# Bilbo Wainwright
+Bilbo Wainwright is a master flechier with over 50 years of experience in crafting bows and arrows. Known for his friendly demeanor and excellent customer service, Bilbo runs [Bilbo's Bows](../locations/BilbosBows.md), a small but renowned shop in the heart of [Eldoor](../Eldoor.md). He is always happy to help customers find the perfect weapon for their needs, ensuring they leave with a high-quality, customized ranged weapon.
+
+Despite his busy schedule, Bilbo always finds time to interact with his customers. He enjoys sharing stories of past adventures and offering advice on how to best use and maintain their new weapons. Bilbo's warm personality and genuine interest in his customers' success have made him a beloved figure in the [Eldoor](../Eldoor.md) community.

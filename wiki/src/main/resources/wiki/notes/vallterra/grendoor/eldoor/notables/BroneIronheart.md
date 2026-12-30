@@ -1,0 +1,6 @@
+# Brone Ironheart
+Brone Ironheart, the owner and master blacksmith of Brone's Blades, is renowned for her exceptional craftsmanship and unwavering dedication. With a reputation for creating some of the finest weapons in [Eldoor](../Eldoor.md), Brone has become a respected figure among adventurers, mercenaries, and warriors. Her shop, located in [Midtown](districts/Midtown.md), is a testament to her skill and passion for fine weaponry.
+
+Despite her gruff and stoic demeanor, Brone is known for her meticulous attention to detail and relentless pursuit of perfection. Her hands bear the scars of countless hours spent at the forge, and her deep, resonant voice often echoes through the shop as she works. While her exacting standards can be intimidating, customers know they can trust the quality and durability of every blade that leaves her forge.
+
+Brone's love for her craft is matched only by her willingness to share her knowledge with those who show genuine interest. she enjoys discussing the intricacies of weapon-making and offering expert advice to both novice and seasoned fighters. Though her demanding nature sometimes strains relationships with her apprentices, those who persevere under her tutelage often become master craftsmen in their own right.

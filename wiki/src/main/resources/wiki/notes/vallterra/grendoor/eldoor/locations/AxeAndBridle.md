@@ -1,0 +1,8 @@
+# Axe and Bridle
+The Axe and Bridle is a small blacksmith shop located near the [The outskirts](districts/TheOutskirts.md) of [Eldoor](../Eldoor.md), owned and operated by a single dwarf named [Worin Ironhammer](../notables/WorinIronhammer.md). The shop is known for its excellent equipement for mounted adventurers, but is also its high prices. The Axe and Bridle is the go-to spot for adventurers looking to upgrade their equipment, and is always busy with customers and travelers passing through the town.
+
+Located only a stones throw away from [Sumpter's Stables](SumptersStables.md), the shop is a small, single room building with a large forge in the center. The walls are lined with various saddles, weapons and armor, and the floor is covered in metal shavings and scraps. It's always warm and smoky, and the sound of hammers on metal can be heard from outside.
+
+The shop is open from dawn to dusk, and is closed on the weekends. [Worin](../notables/WorinIronhammer.md) spends most of his time working at the forge, and is always looking for new materials to work with. Adventurers who bring him rare metals or ores are paid top coin, and are given a discount on any equipment they purchase from the shop.
+
+Despite his considerable skill as a blacksmith, [Worin](../notables/WorinIronhammer.md) and reputation as a lover of animals, many townsfolk avoid the Axe and Bridle due to [Worin's](../notables/WorinIronhammer.md) short temper. However, most adventurers are willing to put up with his gruff demeanor in exchange for high quality services and equipment. Fair warning, though: those who cause trouble in the shop are quickly kicked out, and are not welcome back.

@@ -1,0 +1,2 @@
+# Coldspring Farm
+Located on the [The outskirts](districts/TheOutskirts.md) of [Eldoor](../Eldoor.md), Coldspring Farm is a simple and well-maintained farm that provides the town with fresh produce and dairy products. Their market stall in town offers a variety of seasonal vegetables, fruits, and dairy items. The farm's homemade ice cream is a particular favorite among the locals. Managed by [Lara Coldspring](../notables/LaraColdspring.md), the farm is a reliable source of quality food for the community.

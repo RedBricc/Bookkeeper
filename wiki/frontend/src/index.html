@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Vallterra Wiki</title>
+        <meta charset="utf-8">
+        <meta name="keywords" content="Vallterra, Wiki, Grendoor, Eldoor, Guide">
+        <meta name="robots" content="index, follow">
+        <meta lang="en">
+        <meta name="description" content="Wiki for Vallterra">
+        <meta name="author" content="Juris Ozoliņš https://github.com/RedBricc">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="htmx-config" content='{"withCredentials": true}'>
+        <link rel="icon" href="/assets/static/logo_64.webp">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    </head>
+    <body>
+        <div class="background-container" id="background"></div>
+        <div class="filler"></div>
+        <div class="main-container" id="main" 
+            hx-trigger="load" 
+            hx-post=""
+            hx-swap="innerHTML">
+        </div>
+        <div class="filler"></div>
+        <div class="profile-widget-container" id="profile"
+            hx-trigger="load" 
+            hx-get="/profile-widget"
+            hx-swap="innerHTML">
+        </div>
+        <div class="background-container loading" id="background-end"></div>
+    </body>
+</html>

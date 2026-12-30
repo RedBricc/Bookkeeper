@@ -1,0 +1,6 @@
+# Benny "Bizz" Bizzfucket
+Benny works the bar at [Toothless Joe’s](../locations/ToothlessJoes.md), slinging mugs and bottles with a grin that’s half mischief, half apology. He’s a lanky young man with a mop of unruly brown hair and a habit of chewing on toothpicks when not talking a mile a minute. Though only a nephew by marriage, he fits right in with the Fizzbuckets, sharing [Joe’s](../notables/JoeFizzbucket.md) love of chaos with [Wendlynn’s](../notables/WendlynnFizzbucket.md) wit.
+
+Benny thrives on the noise and bustle of the [Boiler District](../districts/TheBoilerDistrict.md) and knows most of the regulars by name, often slipping them an extra pour or turning a blind eye to a little backroom dealing. He’s quick with a joke, though his humor sometimes comes across sharper than intended, and he has a tendency to laugh at the worst possible moments. 
+
+Benny is the sole reason his uncle has access to the "experimental" ingredients that flow through the bar. Whether it’s a rare herb or a peculiar spirit, Benny knows a guy who knows a guy, and he’s not above bending a few rules to keep things interesting.

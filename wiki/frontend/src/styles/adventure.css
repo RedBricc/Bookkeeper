@@ -1,0 +1,189 @@
+.party-members {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  
+    & a:before {
+        content: "-";
+        padding-right: 5px;
+    }
+
+    .edit & {
+        display: grid;
+        grid-template-columns: 1.75rem 1fr;
+        gap: 0.5rem;
+        width: 100%;
+
+        & input[type="checkbox"] {
+            border-radius: 100%;
+        }
+    }
+}
+
+.adventure {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+
+    textarea {
+        min-height: 10rem;
+    }
+
+    &.edit > h1:first-of-type {
+        position: sticky;
+        top: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+
+        @media screen and (max-width: 1300px) {
+            top: calc(var(--content-widget-header-height) + 20px);
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            height: 100px;
+            width: 100%;
+            background-color: var(--light);
+            z-index: -1;
+        }
+
+        & input[type="text"] {
+            font-size: 2rem;
+            max-width: calc(100% - 3rem - 20px);
+            width: fit-content;
+        }
+    }
+
+    & .adventure-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        & .adventure-header {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            gap: 20px;
+
+            & .adventure-description {
+                flex: 3;
+                min-width: 300px;
+            }
+
+            & .adventure-details {
+                flex: 1;
+                min-width: 250px;
+                height: fit-content;
+                max-width: fit-content;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                background-color: var(--light-bright);
+                border: 1px solid var(--primary);
+                border-radius: 16px;
+                padding: 25px;
+
+                .adventure-details-container {
+                    width: fit-content;
+
+                    &:first-child {
+                        grid-column: span 2;
+                    }
+                }
+
+                .edit & {
+                    min-width: 100%;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+
+                    @media screen and (max-width: 800px) {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 20px;
+                    }
+
+                    @media screen and (max-width: 1300px) {
+                        .large & {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 10px;
+                        }
+                    }
+
+                    & .adventure-details-container {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                        width: 100%;
+
+                        & input {
+                            min-width: 1.5rem;
+                            max-width: 100%;
+                            width: 100%;
+                        }
+
+                        & select {
+                            min-width: 4rem;
+                            width: fit-content;
+                        }
+                    }
+                }
+
+                @media screen and (max-width: 500px) {
+                    min-width: 100%;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    gap: 20px;
+
+                    & h2 {
+                        margin: 0;
+                    }
+
+                    & > div:last-of-type {
+                        flex-basis: 100%;
+                    }
+                }
+            }
+        }
+
+        & h1, & h2 {
+            flex-basis: auto !important;
+            width: 100%;
+        }
+
+        & .notes-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+
+            & > * {
+                margin: 0;
+            }
+
+            & textarea {
+                padding: 20px;
+                max-height: 700px;
+            }
+
+            & .submit-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                min-height: 100px;
+
+                & .result {
+                    line-height: 0.8rem;
+                    font-style: italic;
+                    font-size: 0.8rem;
+                    font-weight: lighter;
+                    animation: fade-out 5s linear forwards;
+                }
+            }
+        }
+    }
+}

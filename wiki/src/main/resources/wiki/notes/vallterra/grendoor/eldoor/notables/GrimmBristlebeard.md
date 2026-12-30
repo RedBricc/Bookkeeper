@@ -1,0 +1,4 @@
+# Grimm Bristlebeard
+Grimm Bristlebeard, the owner of [Bristlebeard's Barber](../locations/BristlebeardsBarber.md), is a skilled dwarf barber with an unmatched passion for his craft. Known for his intricate and stylish haircuts, Grimm has become a beloved figure in [Midtown](districts/Midtown.md) [Eldoor](../Eldoor.md). His shop is renowned for its relaxing atmosphere, enhanced by the warm, colorful light cast by numerous small gems embedded in the walls and ceiling.
+
+Despite his gruff exterior, Grimm is a perfectionist who takes great pride in his work. This dedication sometimes leads to long waits for customers, but those who sit in his chair know the results are worth it. Grimm is also known for his grumbling demeanor, which belies a deep-seated care for his customers and community.

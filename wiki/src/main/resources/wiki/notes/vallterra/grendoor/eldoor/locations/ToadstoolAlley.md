@@ -1,0 +1,4 @@
+# Toadstool Alley
+Toadstool Alley is a shadowy, winding street tucked into a forgotten corner of [Eldoor’s](../Eldoor.md) [Boiler District](../districts/TheBoilerDistrict.md). Rickety stalls line its uneven cobblestone path. Each stall is a haphazard patchwork of scrap metal, salvaged wood, and faded canvas, held together more by stubborn will than solid construction. Here, whispered deals are struck over wares no respectable merchant would dare touch: counterfeit potions, stolen relics, dubious charms, and even banned texts. Dim lanterns cast flickering light on the worn signs of these nameless vendors, their flames barely cutting through the perpetual smog of the district
+
+Regulars include desperate inventors seeking illicit materials for their experiments, con artists haggling for talismans to aid their schemes, and the occasional curious traveler who wanders too far from the safer streets.

@@ -1,0 +1,4 @@
+# Maeve O'Malley
+Maeve O'Malley is the heart and soul of the [Foggy Dew Inn](../locations/FoggyDewInn.md). As a Grung, she possesses a striking appearance with her smooth, vibrant green skin and large, expressive eyes. Despite her poisonous nature, Maeve's personality is welcoming and warm, making every guest feel like part of the family. She has an uncanny ability to remember names and faces, often recalling details of past visits with a level of attentiveness that endears her to everyone who walks through the inn's doors.
+
+Maeve is a skilled chef, known for her hearty stews. She takes great pride in her work, using only the freshest ingredients. She only uses traditional Grung ingredients which many may find a tad bit controversial so the recipes and pantry are well-guarded.

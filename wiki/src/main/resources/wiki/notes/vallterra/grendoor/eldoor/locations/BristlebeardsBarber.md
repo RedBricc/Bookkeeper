@@ -1,0 +1,5 @@
+# Bristlebeard's Barber
+Bristlebeard's Barber is a popular barbershop located in [Midtown](districts/Midtown.md), known for its skilled barbers and relaxing atmosphere. The shop is owned by [Grimm Bristlebeard](../notables/GrimmBristlebeard.md), a dwarf with a passion for his craft and a talent for creating intricate and stylish haircuts. 
+
+The shop is lit by numerous small gems embedded in the walls and ceiling, which cast a colorful, warm, and inviting light throughout the room. There are two large, comfortable chairs in the center of the room, each with a small table beside it with a few books to read while waiting. Two dwarven barbers work here - [Grimm Bristlebeard](../notables/GrimmBristlebeard.md) and [Borin Stonefoot](../notables/BorinStonefoot.md)
+-, each with their own unique style and technique. The walls are lined with mirrors and shelves filled with various grooming products and tools. The shop is always busy, with a steady stream of customers coming and going throughout the day.

@@ -1,0 +1,156 @@
+:root {
+    --content-widget-width: 420px;
+    --content-widget-header-height: 3rem;
+}
+
+.content-widget-container {
+    position: -webkit-sticky; /* Safari */
+    will-change: transform;
+    transform: translateZ(0);
+    
+    position: sticky;
+    z-index: 2000;
+    height: var(--content-widget-header-height);
+    top: 0;
+    
+    .content-widget {
+        display: flex;
+        position: absolute;
+        align-items: center;
+        flex-direction: column;
+        overflow: hidden;
+        width: fit-content;
+
+        top: 2rem;
+        right: 0;
+        max-width: var(--content-widget-width);
+        max-height: calc(100dvh - 60px);
+        z-index: 2000;
+
+        border-radius:  20px;
+        background-color: var(--light);
+        margin-left: var(--main-container-margin-sides);
+
+        ::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        &.toggled {
+            border-radius: 20px;
+            max-width: var(--content-widget-header-height);
+            max-height: var(--content-widget-header-height);
+            min-width: var(--content-widget-header-height);
+
+            & .content-widget-header {
+                padding: 10px;
+            }
+        }
+
+        & .content-widget-header {
+            display: flex;
+            flex-direction: row-reverse; /* Reverse the order to get to keep the close button on the right */
+            justify-content: space-between;
+            align-items: center;
+
+            width: 100%;
+            height: calc(var(--content-widget-header-height) + 1px);
+            padding: 10px 20px;
+            flex-shrink: 0;
+            gap: 10px;
+
+            color: var(--light);
+            background-color: var(--secondary);
+
+            & .widget-icon {
+                flex-shrink: 0;
+                width: calc(var(--content-widget-header-height) - 20px);
+                height: calc(var(--content-widget-header-height) - 20px);
+            }
+        }
+
+        & .content-widget-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 30px;
+            width: var(--content-widget-width);
+            max-width: fit-content;
+            max-height: calc(100dvh - var(--content-widget-header-height) - 40px - 40px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            
+            ::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            & .map-container {
+                flex-shrink: 0;
+
+                & img {
+                    max-height: 40vh;
+                    max-width: 100%;
+                    border-radius: 10px;
+                    object-fit: cover;
+                    border: 1px dashed var(--dark);
+                }
+            }
+
+            & .related-links-container {
+                display: flex;
+                overflow-y: auto;
+                flex-direction: column;
+                height: calc(100% - 40px);
+                width: calc(var(--content-widget-width) - 40px);
+                max-width: calc(100vw - 80px);
+                min-height: 1.5rem;
+                gap: 5px;
+
+                & a {
+                    text-decoration: none;
+                }
+
+                & a::before {
+                    content: "-";
+                    margin-right: 5px;
+                }
+            }
+        }
+
+        @media screen and (max-width: 2200px) {
+            position: static;
+            margin-top: 2rem;
+        }
+
+        @media screen and (max-width: 1300px) {
+            --content-widget-width: var(--main-container-width);
+            position: absolute;
+            margin: 0px;
+
+            top: -1px;
+            left: var(--main-container-margin-sides);
+            width: var(--main-container-width);
+            max-width: calc(100vw - var(--main-container-margin-sides) * 2) !important;
+            max-height: calc(var(--content-widget-header-height) + 1px);
+
+            border-radius: 0 !important;
+
+            &.toggled {
+                max-height: 100dvh;
+            }
+
+            & .content-widget-header {
+                width: 100%;
+                padding: 10px;
+            }
+
+            & .content-widget-body {
+                max-height: 100dvh;
+                max-width: 100%;
+                border-bottom: 4px double var(--dark);
+                background-color: var(--light-strong);
+            }
+        }
+    }
+}

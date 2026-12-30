@@ -1,0 +1,4 @@
+# Wendlynn Fizzbucket
+Wendlynn Fizzbucket is the quiet backbone of [Toothless Joe’s](../locations/ToothlessJoes.md), a brewer whose steady hands and sharp eye keep the whole place from collapsing into one of Joe’s half-baked experiments. A stout dwarven woman with a braid of copper hair streaked in gray, she dresses in simple work aprons always dusted with flour, malt, or the odd scorch mark.
+
+Wendlynn is not much of a people person, preferring the company of her brewing equipment to that of rowdy patrons. She does, however, deeply enjoy [Joe's](../notables/JoeFizzbucket.md) chaotic energy, often playfully rolling her eyes at his antics. For all her pragmatism, she has a wry sense of humor, and now and then she’ll let an unsuspecting traveler think they’re drinking one of Joe’s infamous Fire-breathers when in truth it’s one of her smoother creations.

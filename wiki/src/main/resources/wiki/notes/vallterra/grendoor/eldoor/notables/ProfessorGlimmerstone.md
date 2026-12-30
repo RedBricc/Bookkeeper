@@ -1,0 +1,3 @@
+# Professor Pibble Glimmerstone 
+
+A renowned artificer and head of the [College of Artifice](../districts/CollegeOfArtifice.md) in [Eldoor](../Eldoor.md). Professor Glimmerstone is a gnome of great renown, known for his eccentricity and his brilliant mind. He is a master of the art of artifice and has created many wondrous inventions that have helped shape the city of Eldoor. Glimmerstone is a kind, but strict teacher. He is greatly respected by the people of Eldoor and is considered one of the city’s greatest treasures.

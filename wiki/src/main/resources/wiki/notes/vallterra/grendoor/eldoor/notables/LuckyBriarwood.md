@@ -1,0 +1,4 @@
+# Lucky Briarwood
+Lucky Briarwood, the owner of Lucky's Loom, is a halfling woman with a robust build and a perpetually cheerful demeanor. Her nimble fingers and keen eye for detail are the secrets behind the shop’s success. Lucky's hair is a striking strwaberry blonde, often tied back to keep it out of her eyes while she works, and her bright blue eyes sparkle with enthusiasm whenever she talks about her craft. She is usually seen wearing practical, yet colorful attire, a reflection of the vibrant fabrics she weaves.
+
+Lucky's journey into the world of weaving began in her youth, inspired by her grandmother in [Avallach](../../../avallach/Avallach.md) who taught her the basics of the loom. She's spent some time traveling the world with a merchant caravan, learning new techniques and gathering inspiration from different cultures. Over the years, she has honed her skills and developed a unique style that blends traditional techniques with modern designs.

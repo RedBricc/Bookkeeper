@@ -1,0 +1,6 @@
+# Brone's Blades
+Brones Blades is a weapons shop located in [Midtown](districts/Midtown.md), known for its fine blades and expert craftsmanship. The shop is owned and operated by [Brone Ironheart](../notables/BroneIronheart.md), a master blacksmith with a reputation for creating some of the best weapons in the city. Brone's Blades offers a wide selection of swords, axes, and other weapons, all forged with precision and care.
+
+The shop itself is a large, open space with high ceilings and a warm, inviting atmosphere. The walls are lined with various weapons, each one gleaming in the light that filters in through the large windows. The center of the room features a large, sturdy workbench where Brone can often be found hammering away at a new creation. Customers are welcome to browse the selection or place custom orders, and Brone is always happy to discuss his craft with those who share his passion for fine weaponry.
+
+Brones Blades is a popular destination for adventurers, mercenaries, and warriors of all kinds, drawn by the promise of quality weapons and expert advice. Brone's reputation for excellence has spread far beyond the city, and his blades are sought after by collectors and fighters alike. Whether you are in need of a new weapon or simply wish to admire the craftsmanship on display, Brone's Blades is sure to impress.

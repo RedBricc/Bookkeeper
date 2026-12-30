@@ -1,0 +1,6 @@
+# Bubblis Gearspark
+Bubblis Gearspark, the owner and mastermind behind [Bubblis Bazaar](../locations/BubblisBazaar.md), is a talented and eccentric artificer known for his innovative creations and vast knowledge of magical items.
+
+Bubblis's enthusiasm for his work is infectious, but his scatterbrained nature often leads to a chaotic work environment. Despite his disorganization, Bubblis's creations are always of the highest quality, blending functionality with imaginative design. His tendency to get lost in his work can sometimes make him hard to reach, but those who are patient know that his expertise is well worth the wait.
+
+Customers from all walks of life, from students and faculty of the College of Artifice to adventurers and magic users, frequent [Bubblis Bazaar](../locations/BubblisBazaar.md) in search of rare components and unique magical items. Bubblis's reputation for quality and innovation has spread throughout [Eldoor](../Eldoor.md), making his shop a beloved destination for those in the know. His genuine love for discussing his craft and helping others makes every visit to [Bubblis Bazaar](../locations/BubblisBazaar.md) an adventure in itself.

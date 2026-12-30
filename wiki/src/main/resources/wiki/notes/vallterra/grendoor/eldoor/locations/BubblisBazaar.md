@@ -1,0 +1,6 @@
+# Bubblis Bazaar
+Bubblis Bazaar is a well-known, but unassuming store located in [Midtown](../districts/Midtown.md). The shop is owned and operated by [Bubblis Gearspark](../notables/BubblisGearspark.md), a talented artificer with a passion for creating and selling magical items. Bubblis Bazaar offers a wide selection of parts and components for aspiring artificers, as well as a variety of finished magical items for those in need of a quick purchase.
+
+The shop itself is a large, cluttered space filled with shelves and tables covered in all manner of gadgets and gizmos. Bubblis can often be found tinkering away at his workbench, surrounded by half-finished projects and piles of spare parts. Customers are welcome to browse the selection or place custom orders, and Bubblis is always happy to discuss his craft with those who share his passion for artifice.
+
+Bubblis Bazaar is a popular destination for students and faculty from the [College of Artifice](../districts/CollegeOfArtifice.md), as well as adventurers and magic users seeking unique and powerful items. Bubblis's reputation for quality and innovation has made his shop a favorite among those in the know, and his creations are highly sought after throughout the city. Whether you are in need of a rare component or a one-of-a-kind magical item, Bubblis Bazaar is sure to have what you're looking for.

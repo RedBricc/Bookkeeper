@@ -1,0 +1,4 @@
+[<- Return to the Eldoor Notables List](Notables.md)
+
+# Thrain Ironfist
+The head engineer working on the Froststone Dam. Thrain is a gruff, no-nonsense dwarf who takes his work very seriously. He is a master of his craft and has been working on the dam for over a century. Thrain is known for his meticulous attention to detail and his ability to solve complex engineering problems. He is fiercely loyal to [Eldoor](../Eldoor.md) and will do whatever it takes to restore the city to its former glory. Thrain is a respected figure in [Eldoor](../Eldoor.md) and is often sought out for his expertise on matters of engineering and construction.

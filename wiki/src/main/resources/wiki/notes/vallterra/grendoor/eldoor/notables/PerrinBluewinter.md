@@ -1,0 +1,6 @@
+# Perrin Bluewinter
+Perrin Bluewinter is the esteemed owner of [Bluewinter Glassworks](../locations/BluewinterGlassworks.md), a prestigious establishment known for producing exquisite glassware. Located in the upper levels of [Eldoor](../Eldoor.md), Perrin has made a name for himself among the nobility and wealthy merchants of the region. A perfectionist by nature, he demands the highest quality from his artisans, often pushing them to their limits to achieve the intricate designs that Bluewinter Glassworks is famous for. It is said that Perrin's eye for detail is unmatched, and that he can spot even the tiniest flaw in a piece of glassware with ease.
+
+Despite his exacting standards, Perrin is a deeply passionate individual with a genuine love for the art of glassmaking. However, his relentless pursuit of perfection sometimes leads to friction with his staff, and his aloof demeanor can make him seem unapproachable. Nevertheless, his talent and dedication have earned him great respect in the community.
+
+Perrin is also a savvy businessman, keenly aware of the exclusivity and high prices that his products command. While this has made him quite wealthy, it has also attracted criticism from those who see him as catering only to the elite. Nonetheless, Perrin remains committed to his craft, continually striving to create pieces that captivate and inspire.

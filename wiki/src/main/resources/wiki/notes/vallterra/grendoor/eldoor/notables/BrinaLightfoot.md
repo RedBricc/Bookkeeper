@@ -1,0 +1,4 @@
+# Brina Lightfoot
+Brina Lightfoot is a resourceful merchant and owner of a stand at the [Midway Plaze](../locations/MidwayPlaza.md) who also knows some information about the city’s underbelly. She is a middle-aged halfling with a sharp wit and a keen eye for a good deal. 
+
+Brina is well-connected in the city’s black market and knows all the best places to find rare and exotic goods. She is always on the lookout for new opportunities and is willing to take risks to get ahead. Brina is a shrewd negotiator and can be a valuable ally or a dangerous enemy, depending on which side of the deal you are on.

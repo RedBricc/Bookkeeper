@@ -1,0 +1,5 @@
+# Ashenlight Guildhall
+
+The [Ashenlight](../organizations/AshenlightGuild.md) Guildhall is located near the edge of [Midtown](districts/Midtown.md), [Eldoor](../Eldoor.md). From a distance it appeqars to be no different from the other buildings in the area, its stone walls blending in with the surrounding structures. However, as one draws closer, the banners bearing the guild's sigil - an ashen flame enveloping a stylized compass - become visible, flanking the heavy oak doors. The guildhall is a solid, two-story structure with a spacious interior, its walls lined with maps, weapons, and other tools of the trade.
+
+While the guildhall's main floor is dedicated to the needs of its members, with a reception area with the quest board, a training room, and a small armory and a study. The upper floor houses the guildmaster's office, a library, and a series of private rooms for guild members to rest and recuperate between missions.

@@ -1,0 +1,10 @@
+# The Collage of Artifice
+The College of Artifice is a marvel of ingenuity and architecture, carved directly into the sheer cliff face beside the majestic Emperor’s Braid Waterfall. The roaring cascade of water creates a constant mist that shrouds the college in an ethereal glow, while intricate mechanisms within its halls harness the waterfall's immense energy to power countless forges, laboratories, and contraptions. Accessible only by ascending the treacherous cliffs using a combination of magical and mechanical prowess, the journey to the college serves as a grueling trial for aspirants. This annual event, known as the Great Leap, sees hundreds of hopeful artificers scale the mountain, their success or failure often deciding their future.
+
+The interior of the college is a labyrinth of vaulted chambers, glowing with the warm hum of arcane lights and the rhythmic clanking of machinery. Gilded copper pipes snake along the walls, carrying steam and magical currents to power the various workshops and classrooms. Among the college’s most notable features are the [Lorekeeper's Library](../locations/LorekeepersLibrary.md), a repository of knowledge that spans centuries of invention, and the [Glimmerstone Observatory](../locations/TheGlimmerstoneObservatory.md), where aspiring artificers study the mysteries of the cosmos. Every corner of the college brims with creativity and innovation, making it a crucible where the future of artifice and magic is forged.
+
+
+## Locations
+- [Lorekeeper's Library](locations/LorekeepersLibrary.md): A vast library containing knowledge from across Vallterra.
+- [The Glimmerstone Observatory](locations/TheGlimmerstoneObservatory.md): An observatory where the stars and other celestial bodies are studied.
+- [The Glimmerstone Workshop](locations/TheGlimmerstoneWorkshop.md): The personal workshop of Professor Glimmerstone

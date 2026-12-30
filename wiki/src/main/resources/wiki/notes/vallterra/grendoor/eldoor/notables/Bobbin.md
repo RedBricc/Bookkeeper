@@ -1,0 +1,2 @@
+# Bobbin
+Brother of Weavin, Bobbin is a Goblin from the Grubwood tribe. He was captured and "employed" to work in the mines. Currently, he is being held at the Miner's barracks in the [Mountain District](../districts/TheMountainDistrict.md). His "work" is reluctantly overseen by the [Deepheart Guild](../organizations/DeepheartGuild.md).

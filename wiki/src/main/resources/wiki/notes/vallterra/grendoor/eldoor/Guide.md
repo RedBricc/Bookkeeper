@@ -1,0 +1,61 @@
+# Adventurer's Guide to Eldoor
+
+Welcome to [Eldoor](Eldoor.md), the illustrious heart of dwarven innovation and endurance, a city carved into the very bones of the [Grendoor](../Grendoor.md) mountains. Once the crown jewel of the [Grendoor](../Grendoor.md) Empire, [Eldoor](Eldoor.md) was nearly wiped off the map in the final days of the [Twilight War](../../events/TwilightWar.md). The city has since been partially rebuilt, serving as a living testament to the dwarves' unmatched engineering prowess and unwavering spirit.
+
+Built into the Grendoor mountains, [Eldoor](Eldoor.md) is a city defined by its vertical sprawl, rising from the base of the [Froststone Dam](locations/FroststoneDam.md). The lower quarters, interwoven by channels, are a maze of row houses, workshops and boiler houses,while the upper levels house bustling shops and grand forges. [Eldoor's](Eldoor.md) architecture is gradient of new to old - the lower levels are a patchwork of hastily constructed buildings, while the upper levels are a remnant of former glory. The city is connected by a network of elevator carriages, staircases, and bridges, all of which are maintained by the city's artificers from [The College Of Artifice](districts/CollegeOfArtifice.md).
+
+This standard issue guide is intended to provide you with a brief overview of the city's most notable facets, as well as a few tips on how to navigate its streets and alleys. Whether you are a seasoned adventurer or a first-time visitor, we hope that this guide will help you make the most of your time in the [Ashenlight adventurer's guild](organizations/AshenlightGuild.md) and the greater city of [Eldoor](Eldoor.md).
+
+## Table of Contents
+- [Points of Interest](#points-of-interest)
+- [Guilds](#guilds)
+- [Work](#work)
+- [Joining the Ashenlight Guild](#joining-the-ashenlight-guild)
+
+## Points of Interest
+
+> [The Boiler District](districts/TheBoilerDistrict.md): The heart of [Eldoor](Eldoor.md), home to most of the city's inhabitants. This is where raw materials are refined and forged into the essential tools and components that the rest of the city relies on. Always lively, the Boiler District is a maze of narrow streets and alleys, with steam billowing from every corner from the titular boiler houses. Many small and often overlooked shops and taverns can be found here that cater to the workers and artisans of the district.
+
+> [Midtown](districts/Midtown.md): The bustling commercial and leisure center of [Eldoor](Eldoor.md), where townsfolk and visitors alike come to shop, dine, and relax. It is built around [Midway Plaza](locations/MidwayPlaza.md) where merchants hawk their wares, artisans display their crafts, and performers entertain the crowds. The plaza is a melting pot of cultures and traditions, where dwarven traditions mix with those of other [Vallterran](../../Vallterra.md) peoples. It is a place of joy and festivity, where the city’s residents come together to celebrate life and community. Having mostly recovered over the past century, [Midtown](districts/Midtown.md) is a vibrant and colorful district, with a mix of historic buildings made of stone and embellished with intricate carvings, and newer structures made of wood and yellow brick.
+
+> [Upper District](districts/TheUpperDistrict.md): Sometimes referred to as the Gilded District, the Upper District servers the city's old-heads and those who made their fortune after the Empire fell and new opportunities arose. The district is home to the city's most prestigious shops, restaurants, and guilds, as well as the grandest of the city's forges. The streets are wide and kept clean by simple automatons, and the buildings - left over from the city's golden age - are grand and ornate, with intricate carvings and gilded decorations. The Upper District is a place of wealth and power, where the city's elite come to see and be seen. 
+
+> [The College Of Artifice](districts/CollegeOfArtifice.md): [Grendoor's](../Grendoor.md) most prestigious institution, only accessible to those who possess the significant magical or tinkering talent needed to ascend the sheer cliff-side upon which it is built. No alternate route is known to enter the halls of Artifice. As such, the journey to the college itself is a rite of passage, a testament to the aspirants' determination and skill. Each year on the seventh day of fall hundreds of budding artificers gather in the upper viewing district of Grendoor and undertake the Great Leap to gain a chance at being admitted.
+
+> [Froststone Dam](locations/FroststoneDam.md): The massive dam that holds back the waters of the Emperor's Braid waterfall and provides power and a consistent water supply to the [Boiler District](districts/TheBoilerDistrict.md). A symbol of the dwarven way of life - to tame the elements and bend them to their will - the dam is a testament to the dwarves' engineering prowess and their ability to work together to achieve great things. One of the marvels of [Vallterra](../../Vallterra.md), the dam was partially destroyed during the [Twilight War](../../events/TwilightWar.md) and rebuilding efforts are still ongoing. The dam is strangled by scaffolding, cranes, pipes, and the walkways which extend from the [Upper District](districts/TheUpperDistrict.md). The dam is a place of great beauty and danger, where the power of the mountain is harnessed and put to work.
+
+> [The outskirts](districts/TheOutskirts.md): The area surrounding [Eldoor](Eldoor.md), where the city's hustle and bustle give way to the quiet and solitude of the mountains. The [Outskirts](districts/TheOutskirts.md) are home to the city's mines, the [Ashen Pioneer's Camp](locations/AshenPioneersCamp.md), cemeteries, farms and stables as well as the [Grendoor](../Grendoor.md) mountain range itself.
+
+## Guilds
+
+> [Ashenlight Guild](organizations/AshenlightGuild.md) Located near the edge of [Midtown](districts/Midtown.md). The Ashenlight Guild is a spirited group of adventurers, scholars, explorers, and oddballs who have found their calling in aiding the city of [Eldoor](Eldoor.md) and the surrounding lands. We are known for our resourcefulness, courage, and dedication to the many peoples of [Vallterra](../../Vallterra.md). Our members come from all walks of life and all corners of the world, united by a common goal: protect the realm, shed light on the unknown, and to forge anew what has been lost. The guild is led by a lifelong member [Guildmaster Thaldrin Blackbanner](notables/ThaldrinBlackbanner.md).
+> 
+> The guild offers a variety of services to its members, including training, equipment, and lodging. We also provide a number of resources to help you on your adventures, such as maps, guides, and information on the local area. If you are interested in joining the guild, please inquire at the front desk. For those who seek the life of wild questing and exploration, the Ashenlight Guild is the place to be.
+
+> [Deepheart Guild](organizations/DeepheartGuild.md) A renowned fellowship of miners and prospectors. The [Deepheart Guildhall](locations/DeepheartGuildhall.md) is situated on the North side of [Midtown](districts/Midtown.md) at the entrance to the [Mountain District](districts/TheMountainDistrict.md). The guild is one of the oldest of its kind and the most respected in the city. The guild is led by [Thrain Deepheart](notables/ThrainDeepheart.md), an experienced miner in his own right who has sworn to unearth the riches that the city once held.
+
+> [Ironfist Guard](organizations/IronfistGuard.md) The militia of Eldoor, the Ironfist Guard is responsible for maintaining order and protecting the city from threats both within and without. The guard is a loosely organized group of dwarven warriors, each of whom has sworn an oath to defend the city with their life. The guard is led by [Captain Durak Ironfist](notables/DurakIronfist.md), a grizzled veteran who has seen his fair share of battles.
+
+> [Stoneheart Guild](organizations/StoneheartGuild.md) Located in the [Boiler District](districts/TheBoilerDistrict.md) on the far side of the channel. The Stoneheart Guild is a group of dwarven artisans and craftsmen. Known for their dedication, they are the backbone of the city, providing the knowledge and labor needed to rebuild and maintain [Eldoor](Eldoor.md).
+
+## Work
+
+The city of [Eldoor](Eldoor.md) and the surrounding lands offer a wide range of adventuring work for those who are willing to seek it out. Whether you are a seasoned warrior, a skilled craftsman, or a budding mage, there is something for everyone in the city of Eldoor. The Ashenlight Guild is always in need of adventurers to undertake quests on behalf of the city and its inhabitants. These quests can range from simple errands to dangerous expeditions into the heart of the mountains, and the rewards are commensurate with the risks involved. Here are a few of the most common types of work available to adventurers in the city:
+
+> **Bounty Hunting**: While not too common, the city of [Eldoor](Eldoor.md) is home to a number of criminals who pose a threat to the city and its inhabitants. The Ironfist Guard often posts bounties for the capture or elimination of these threats, and adventurers who are skilled in combat can earn a good living by hunting them down.
+
+> **Hired Muscle**: There are always those who are in need of protection or assistance. Adventurers who are skilled in combat can find work as hired muscle, guarding caravans, protecting merchants, or even serving as bodyguards for the city's elite during their lavish parties and events.
+
+> **Crafting**: The city is home to a number of skilled craftsmen who are always in need of materials and assistance. Adventurers who are skilled in tracking, hunting, or gathering can find work as gatherers, providing the raw materials that the city's artisans need to create their wares. Those who are skilled in crafting can also find work as apprentices or assistants to the city's master craftsmen, learning new skills and techniques in the process.
+
+> **Exploration**: The surrounding lands are vast and there haven't been many in living memory who have ventured out to explore them. Adventurers who are skilled in navigation, survival, and combat can find work as explorers, mapping out the uncharted territories and uncovering the secrets that lie hidden within them.
+
+> **Prospecting**: The old city of [Eldoor](Eldoor.md) was once a hub of mining and prospecting, and since the unmaking during the [Twilight War](../../events/TwilightWar.md) much of those riches have been restored to the land. The [Deepheart Guild](organizations/DeepheartGuild.md) is always looking for adventurers to keep the mines safe and to help uncover new mining opportunities in the surrounding [Grendoor](../Grendoor.md) mountains. This kind of work can be dangerous, as many monsters and other threats lurk in the depths of the earth, but the rewards are great for those who are willing to take the risk.
+
+> **Monster Hunting**: The nearby mountains are home to a wide variety of monsters, from goblins and orcs to wyverns and giants. The Ashenlight Guild often posts bounties for the elimination of these threats.
+
+> **Artifact Recovery**: The surrounding area is home to a number of ancient ruins and lost towns or cities, many of which are rumored to still contain artifacts and treasures. Adventurers who are skilled in exploration and combat can find work as artifact hunters, recovering these lost treasures and bringing them back to the city for study and display. These quests are usually posted by members of [The College Of Artifice](districts/CollegeOfArtifice.md).
+
+## Joining the Ashenlight Guild
+
+If you are interested in joining the Ashenlight Guild, please inquire at the front desk. Our guildmaster, [Thaldrin Blackbanner](notables/ThaldrinBlackbanner.md), will be happy to meet with you and discuss your skills and experience. If you are accepted into the guild, you will be given a badge of membership and access to the guild's resources, including training, equipment, and lodging. You will also be assigned a mentor who will help you get started on your first quest. We look forward to welcoming you into the guild and working together to protect the city of [Eldoor](Eldoor.md) and the surrounding lands.

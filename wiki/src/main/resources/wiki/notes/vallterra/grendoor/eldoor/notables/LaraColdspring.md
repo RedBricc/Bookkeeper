@@ -1,0 +1,2 @@
+# Lara Coldspring
+Lara Coldspring is the dedicated manager of [Coldspring Farm](../locations/ColdspringFarm.md). She is a sturdy woman with sun-kissed skin and a practical demeanor. Lara is known for her hard work and commitment to the farm, often seen tending to the fields or caring for the animals. She takes pride in providing the community with fresh, wholesome food and enjoys making the farm's famous ice cream in her spare time, often experimenting with new flavors. Lara is friendly but focused, with a no-nonsense attitude that keeps the farm running smoothly.

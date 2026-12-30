@@ -1,0 +1,6 @@
+# Grit and Gears
+Situated in the heart of the [Boiler District](../districts/TheBoilerDistrict.md), Grit and Gears is a stonecutting shop renowned for its precision and craftsmanship. The shop’s exterior, built from sturdy brick and adorned with iron gears, reflects the industrial character of the district. Inside, the air hums with the sound of grinding wheels and the heavy footfalls of the caly golem that assists the shop’s owner. The walls are lined with shelves of polished stones, each one reflecting the light in a dazzling array of colors.
+
+Grit and Gears is operated by [Doran Flintheart](../notables/DoranFlintheart.md), a meticulous craftsman with a keen eye for detail. Doran’s expertise in cutting and shaping stone has earned him a reputation as the best stonecutter in the city. He is known for his ability to transform even the most ordinary stone into a work of art, and his pieces are highly sought after by collectors and artisans alike. 
+
+Despite potential profits, Doran refuses to embellish his work with precious metals or gems, believing that the beauty of the stone should speak for itself. He is a humble dwarf who takes great pride in his craft, and he is always willing to share his knowledge with those who show a genuine interest in the art of stonecutting.

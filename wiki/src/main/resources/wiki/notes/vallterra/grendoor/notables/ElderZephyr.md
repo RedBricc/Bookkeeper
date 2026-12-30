@@ -1,0 +1,2 @@
+# Zephyr Aetherwind
+Zephyr Aetherwind is a powerful air genasi sorcerer who lives in the [Whitemist village](../locations/WhitemistVillage.md). He is known for his mastery of the elements, and his ability to control the winds and weather. Zephyr is a reclusive figure, and is rarely seen outside of his mountain home. He is said to be over a hundred years old, and has lived in the mountains for most of his life.
