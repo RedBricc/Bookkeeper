@@ -17,36 +17,13 @@ import java.util.Optional;
 @Validated
 public interface CharacterRepository {
 
-    /**
-     * Find all characters.
-     *
-     * @return a list of all characters
-     */
     List<Character> findAll();
 
-    /**
-     * Find a character by its ID.
-     *
-     * @param id the character ID
-     * @return the character, or empty if not found
-     */
     Optional<Character> findById(@NotNull Integer id);
 
-    /**
-     * Find a character by ID
-     *
-     * @param id the character ID
-     * @return the character, or null if not found
-     */
     @NotNull
     Character getById(@NotNull Integer id);
 
-    /**
-     * Save a character.
-     *
-     * @param character the character to save
-     * @return the saved character
-     */
     Character save(@NotNull Character character);
 
 }

@@ -22,4 +22,5 @@ public class AppShell implements AppShellConfigurator {
         settings.setBodySize("100vw", "100vh");
         settings.addMetaTag("author", "RedBricc");
     }
+
 }

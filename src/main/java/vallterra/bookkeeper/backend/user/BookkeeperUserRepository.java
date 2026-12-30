@@ -6,18 +6,16 @@ import org.springframework.validation.annotation.Validated;
 
 import java.util.Optional;
 
-/**
- * Repository for {@link BookkeeperUser} records.
- * <p>
- *  A Bookkeeper user represents an admin user that has access to the bookkeeper admin panel.
- * </p>
- */
+/** Accounts that can sign in to Bookkeeper. Wiki credentials are stored separately. */
 @Validated
 public interface BookkeeperUserRepository {
 
     BookkeeperUser getById(@NotNull Integer bookkeeperUserId);
+
     BookkeeperUser save(@NotNull BookkeeperUser user);
+
     Optional<BookkeeperUser> findById(@NotNull Integer bookkeeperUserId);
+
     Optional<BookkeeperUser> findByUsernameIgnoreCase(@NotNull String username);
 
 }

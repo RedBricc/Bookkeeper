@@ -5,6 +5,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
 public class VerticalBorderLayout extends VerticalLayout {
+
     public VerticalBorderLayout() {
         super();
         addClassNames(
@@ -17,4 +18,5 @@ public class VerticalBorderLayout extends VerticalLayout {
         this();
         add(components);
     }
+
 }

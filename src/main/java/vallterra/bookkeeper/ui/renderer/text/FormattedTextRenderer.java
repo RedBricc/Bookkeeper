@@ -7,8 +7,9 @@ import java.util.function.Function;
 public class FormattedTextRenderer<T> extends TextRenderer<T> {
 
     public FormattedTextRenderer(Function<T, ?> itemLabelGenerator, String format) {
-        super( v -> {
+        super(v -> {
             var label = itemLabelGenerator.apply(v);
+
             return label == null ? null : String.format(format, label);
         });
     }

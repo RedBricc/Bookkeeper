@@ -18,4 +18,5 @@ public class HorizontalBorderLayout extends HorizontalLayout {
         this();
         add(components);
     }
+
 }
