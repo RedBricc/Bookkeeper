@@ -10,6 +10,7 @@ import vallterra.bookkeeper.backend.user.WikiViewer;
 import vallterra.wiki.page.WikiPages;
 
 import java.time.Clock;
+import java.time.Duration;
 
 @Component
 @RequiredArgsConstructor
@@ -22,19 +23,38 @@ public class WikiSession {
     private final Clock clock;
 
     public WikiViewer viewer() {
+        var identity = identity();
+
+        return wikiUserService.getViewer(identity.userId(), identity.characterId());
+    }
+
+    public WikiIdentity identity() {
         if (!(httpServletRequest.getUserPrincipal() instanceof Authentication authentication)
                 || !(authentication.getPrincipal() instanceof WikiPrincipal principal)) {
-            return wikiUserService.getViewer(null, null);
+            return WikiIdentity.GUEST;
         }
 
         var session = httpServletRequest.getSession();
         if (!clock.instant().isBefore(principal.getExpiresAt())) {
             session.invalidate();
 
-            return wikiUserService.getViewer(null, null);
+            return WikiIdentity.GUEST;
         }
 
-        return wikiUserService.getViewer(principal.getWikiUserId(), (Integer) session.getAttribute(CHARACTER));
+        return new WikiIdentity(principal.getWikiUserId(), (Integer) session.getAttribute(CHARACTER));
+    }
+
+    public Duration cacheLifetime() {
+        var limit = Duration.ofMinutes(10);
+        if (httpServletRequest.getUserPrincipal() instanceof Authentication authentication
+                && authentication.getPrincipal() instanceof WikiPrincipal principal) {
+            var remaining = Duration.between(clock.instant(), principal.getExpiresAt());
+            if (remaining.compareTo(limit) < 0) {
+                return remaining;
+            }
+        }
+
+        return limit;
     }
 
     public void loggedIn(HttpServletRequest request, HttpServletResponse response, Authentication authentication) {

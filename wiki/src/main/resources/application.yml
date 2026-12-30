@@ -1,6 +1,10 @@
 spring:
   application:
     name: wiki
+  cache:
+    cache-names: wikiNavigation
+    caffeine:
+      spec: maximumSize=256,expireAfterWrite=10m
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/vallterra
     username: bookkeeper

@@ -1,4 +1,4 @@
-<div id="notes">
+<div id="notes" data-navigation="${navigationVersion}"<#if content.version??> data-version="${content.version}"</#if>>
     <#if content.html?has_content>
         ${content.html?no_esc}
     <#else>

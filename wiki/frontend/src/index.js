@@ -1,5 +1,6 @@
 import './scripts/import.js';
 import './scripts/background.js';
+import './scripts/navigation.js';
 
 if (APP_ENV === 'development') {
     require('./scripts/hotReload.js');

@@ -14,6 +14,9 @@ public record WikiNote(
         @Nullable
         RegionType region,
 
-        List<WikiLink> links
+        List<WikiLink> links,
+
+        @Nullable
+        String version
 ) implements WikiContent {
 }

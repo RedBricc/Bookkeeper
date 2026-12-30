@@ -1,9 +1,11 @@
 package vallterra.wiki.notes;
 
-import vallterra.bookkeeper.backend.user.WikiAccount;
+import vallterra.wiki.security.WikiIdentity;
 
 public interface WikiNoteService {
 
-    WikiNote read(WikiAccount account, String path);
+    WikiNavigation navigation(WikiIdentity identity);
+
+    WikiNote read(WikiNavigation navigation, String path);
 
 }

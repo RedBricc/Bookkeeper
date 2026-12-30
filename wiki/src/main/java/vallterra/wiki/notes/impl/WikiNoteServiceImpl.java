@@ -5,19 +5,22 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.jsoup.nodes.Document;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.util.UriUtils;
 import vallterra.bookkeeper.backend.user.CharacterRepository;
-import vallterra.bookkeeper.backend.user.WikiAccount;
 import vallterra.bookkeeper.backend.user.WikiPermissionRepository;
 import vallterra.bookkeeper.backend.user.WikiPermissions;
+import vallterra.bookkeeper.backend.user.WikiUserService;
 import vallterra.wiki.notes.RegionType;
 import vallterra.wiki.notes.WikiMarkdown;
+import vallterra.wiki.notes.WikiNavigation;
 import vallterra.wiki.notes.WikiNote;
 import vallterra.wiki.notes.WikiNoteService;
 import vallterra.wiki.page.WikiLink;
+import vallterra.wiki.security.WikiIdentity;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -25,13 +28,13 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class WikiNoteServiceImpl implements WikiNoteService {
 
-    private static final String GUILD = "/notes/vallterra/grendoor/eldoor/organizations/AshenlightGuild.md";
-
+    private final WikiUserService wikiUserService;
     private final WikiMarkdown wikiMarkdown;
     private final ResourcePatternResolver resourcePatternResolver;
     private final WikiPermissionRepository wikiPermissionRepository;
@@ -51,32 +54,46 @@ public class WikiNoteServiceImpl implements WikiNoteService {
 
     @Override
     @Transactional(readOnly = true)
-    public WikiNote read(WikiAccount account, String path) {
-        var title = title(path);
+    @Cacheable(cacheNames = "wikiNavigation", sync = true, condition = "@wikiNavigationCache.enabled")
+    public WikiNavigation navigation(WikiIdentity identity) {
+        var viewer = wikiUserService.getViewer(identity.userId(), identity.characterId());
+        var permissions = wikiPermissionRepository.findBySubjects(viewer.account().subjects());
+
+        return new WikiNavigation(viewer, permissions);
+    }
+
+    @Override
+    public WikiNote read(WikiNavigation navigation, String path) {
         var source = notes.get(path);
-        var permissions = wikiPermissionRepository.findBySubjects(account.subjects());
+        var permissions = navigation.getPermissions();
         if (source == null || !permissions.canView(path)) {
             return new WikiNote(
-                    title,
+                    title(path),
                     "",
                     null,
-                    List.of()
+                    List.of(),
+                    null
             );
         }
 
-        // Only the classpath source is shared. Membership and visibility belong to this request.
+        // Never admit arbitrary request paths or denied pages into the cache.
+        return navigation.note(path, url -> render(source, permissions, url));
+    }
+
+    private WikiNote render(Document source, WikiPermissions permissions, String path) {
         var document = source.clone();
-        if (Strings.CS.equals(path, GUILD)) {
+        if (Strings.CS.equals(path, WikiNavigation.GUILD)) {
             appendMembers(document);
         }
 
         var links = markAvailableLinks(document, permissions);
 
         return new WikiNote(
-                title,
+                title(path),
                 document.body().html(),
                 RegionType.forPath(path),
-                links
+                links,
+                UUID.randomUUID().toString()
         );
     }
 

@@ -36,8 +36,7 @@ account and `casbin_rule` entries to decide which notes to show.
 ## Wiki content
 
 - Edit [Markdown notes](wiki/src/main/resources/wiki/notes) and [FreeMarker templates](wiki/src/main/resources/wiki/templates)
-  in this repository. Rebuild and restart the wiki to pick up packaged content changes. Database edits and
-  access changes take effect on subsequent requests.
+  in this repository. Rebuild and restart the wiki to pick up packaged content changes.
 - Edit the [HTMX frontend](wiki/frontend) in `wiki/frontend/src`. Gradle runs npm and webpack during
   `:wiki:processResources`. Full pages include the compiled CSS directly to save a round trip on mobile.
   HTMX fragments omit those styles. The script and icon font have content hashes in their URLs.
@@ -48,6 +47,23 @@ account and `casbin_rule` entries to decide which notes to show.
   use a different directory. Keep uploaded files and credentials out of Git.
 - For a mobile Lighthouse comparison, open the Guide to Eldoor directly in a fresh guest session. Check
   performance, LCP, blocking time and layout shift. Open the map menu to check the deferred image load.
+
+## Wiki navigation
+
+After the page loads, the browser preloads **Available links** to other notes. Hovering or focusing a
+link moves it to the front of the queue. The wiki admits up to 20 concurrent preloads per account
+(or per guest session) and 200 in total. Clicks and version checks use the interactive request limit.
+
+The tab keeps note fragments in memory. It shows a cached note immediately, then posts its
+`X-Wiki-Note-Version` to the same URL. A matching version returns an empty `204`. Otherwise the response
+contains the current fragment, including the restricted view if access changed. Signing in, signing out
+or switching characters clears the browser cache across open tabs.
+
+Spring caches the viewer, permissions and rendered notes per account and selected character for up to
+10 minutes. Bookkeeper applies V33 before the wiki starts. Each wiki instance uses one dedicated
+PostgreSQL connection to listen for committed changes. It evicts affected entries and signals open tabs
+through `/navigation/events`. Keep proxy buffering off for this stream. If the listener disconnects,
+the wiki clears the cache and reads from the database until it reconnects.
 
 ## Switching from the Go wiki
 
