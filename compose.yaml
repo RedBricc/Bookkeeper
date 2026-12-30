@@ -1,5 +1,6 @@
 volumes:
   pgdata:
+  wiki-sessions:
   wiki-uploads:
     external: true
     name: vallterra_app-uploaded
@@ -52,8 +53,11 @@ services:
         condition: service_healthy
     env_file:
       - /etc/vallterra/wiki.env
+    # Allow Tomcat to finish active requests and save sessions before replacing the container.
+    stop_grace_period: 45s
     volumes:
       - wiki-uploads:/app/uploads
+      - wiki-sessions:/app/sessions
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks: [ web ]

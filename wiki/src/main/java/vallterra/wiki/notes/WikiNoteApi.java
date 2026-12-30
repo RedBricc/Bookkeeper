@@ -38,14 +38,13 @@ public class WikiNoteApi {
     public static final String NOTE_VERSION = "X-Wiki-Note-Version";
     @SuppressWarnings("UastIncorrectHttpHeaderInspection") // Identifies fragments for the current viewer and character.
     private static final String NAVIGATION = "X-Wiki-Navigation";
-    private static final String EVENTS = "/navigation/events";
 
     private final WikiSession wikiSession;
     private final WikiNoteService wikiNoteService;
     private final WikiNavigationCache wikiNavigationCache;
     private final WikiPages wikiPages;
 
-    @GetMapping(path = EVENTS, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @GetMapping(path = WikiPages.NAVIGATION_EVENTS, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter events() throws IOException {
         return wikiNavigationCache.subscribe(wikiSession.identity(), wikiSession.cacheLifetime());
     }
@@ -53,7 +52,7 @@ public class WikiNoteApi {
     @ResponseBody
     @ExceptionHandler(IOException.class)
     public void disconnected(HttpServletRequest request, IOException error) throws IOException {
-        if (!Strings.CS.equals(request.getRequestURI(), EVENTS)) {
+        if (!Strings.CS.equals(request.getRequestURI(), WikiPages.NAVIGATION_EVENTS)) {
             throw error;
         }
 

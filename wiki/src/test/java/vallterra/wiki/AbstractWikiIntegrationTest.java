@@ -13,7 +13,7 @@ import vallterra.bookkeeper.test_record.record.TestWikiUser;
 @SpringBootTest(
         classes = WikiApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"server.address=127.0.0.1", "wiki.uploads=build/test-uploads"}
+        properties = {"server.address=127.0.0.1", "wiki.uploads=build/test-uploads", "server.servlet.session.persistent=false"}
 )
 @AutoConfigureMockMvc(print = MockMvcPrint.NONE)
 @Import({WikiFixtures.class, JooqTestRecordService.class, TestCharacter.class, TestVallterraUser.class, TestWikiUser.class})

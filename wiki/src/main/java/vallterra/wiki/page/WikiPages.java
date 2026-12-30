@@ -23,6 +23,8 @@ import java.util.List;
 public class WikiPages {
 
     public static final String HOME = "/notes/vallterra/grendoor/eldoor/Guide.md";
+    public static final String NAVIGATION_EVENTS = "/navigation/events";
+    public static final String PRELOAD_HEADER = "X-Wiki-Preload";
     public static final String HX_REPLACE_URL = "HX-Replace-Url";
     public static final String HX_REDIRECT = "HX-Redirect";
 

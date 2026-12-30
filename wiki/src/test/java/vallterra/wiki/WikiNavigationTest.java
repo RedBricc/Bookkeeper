@@ -66,6 +66,7 @@ class WikiNavigationTest extends AbstractWikiIntegrationTest {
         var same = validate(session, version);
         assertThat(same.getStatus()).isEqualTo(204);
         assertThat(same.getContentAsByteArray()).isEmpty();
+        assertThat(same.getCookie("WIKI_SESSION")).isNotNull();
 
         var other = mockMvc.perform(get(WikiNavigation.GUILD).session(session)).andReturn().getResponse();
         var changed = validate(session, other.getHeader(NOTE_VERSION));

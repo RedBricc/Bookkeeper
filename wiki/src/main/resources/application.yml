@@ -36,7 +36,12 @@ server:
     enabled: true
   servlet:
     session:
+      persistent: true
+      store-dir: ${user.home}/.vallterra/wiki-sessions/${server.port}
+      # Guests keep the shorter timeout. Signing in applies the cookie lifetime.
       timeout: 24h
       cookie:
         name: WIKI_SESSION
+        max-age: 30d
+        http-only: true
         same-site: strict

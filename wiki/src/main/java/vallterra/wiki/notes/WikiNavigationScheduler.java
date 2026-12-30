@@ -43,7 +43,7 @@ public class WikiNavigationScheduler {
         } catch (SQLException error) {
             log.error("Wiki navigation notifications disconnected", error);
         } finally {
-            wikiNavigationCache.disconnected();
+            wikiNavigationCache.disconnected(!running);
             listening.set(false);
         }
     }

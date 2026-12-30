@@ -72,9 +72,9 @@ public class WikiNavigationCache {
         connected = true;
     }
 
-    void disconnected() {
+    void disconnected(boolean isShuttingDown) {
         connected = false;
-        invalidate(_ -> true, false);
+        invalidate(_ -> true, isShuttingDown ? InvalidationType.SHUTDOWN : InvalidationType.VIEWER);
     }
 
     void onChange(String channel, String value) {
@@ -88,10 +88,11 @@ public class WikiNavigationCache {
             default -> _ -> true;
         };
 
-        invalidate(affected, Strings.CS.equals(channel, "wiki_guild"));
+        invalidate(affected, Strings.CS.equals(channel, "wiki_guild") ? InvalidationType.GUILD : InvalidationType.VIEWER);
     }
 
-    private void invalidate(Predicate<WikiViewer> affected, boolean isGuildOnly) {
+    private void invalidate(Predicate<WikiViewer> affected, InvalidationType type) {
+        var isGuildOnly = type == InvalidationType.GUILD;
         var clients = new ArrayList<SseEmitter>();
         lock.writeLock().lock();
         try {
@@ -115,7 +116,10 @@ public class WikiNavigationCache {
         }
 
         for (var client : clients) {
-            send(client, isGuildOnly ? WikiNavigation.GUILD : "reset");
+            // A reset would reload the tab while the replacement server is still starting.
+            if (type != InvalidationType.SHUTDOWN) {
+                send(client, isGuildOnly ? WikiNavigation.GUILD : "reset");
+            }
             if (!isGuildOnly && subscribers.remove(client) != null) {
                 client.complete();
             }
@@ -133,6 +137,12 @@ public class WikiNavigationCache {
             // The browser has closed the stream. The servlet container handles completion.
             subscribers.remove(emitter);
         }
+    }
+
+    private enum InvalidationType {
+        VIEWER,
+        GUILD,
+        SHUTDOWN
     }
 
 }

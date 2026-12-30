@@ -48,6 +48,18 @@ account and `casbin_rule` entries to decide which notes to show.
 - For a mobile Lighthouse comparison, open the Guide to Eldoor directly in a fresh guest session. Check
   performance, LCP, blocking time and layout shift. Open the map menu to check the deferred image load.
 
+## Wiki login
+
+Signing in keeps the browser signed in for 30 days after the last visit. Opening a page, including a
+cached note, or submitting a form renews the session and its `WIKI_SESSION` cookie in the same response.
+Background preloads and the navigation event stream do not extend the login. Signing out invalidates
+the session immediately.
+
+The wiki keeps sessions in memory and saves them on normal shutdown. Compose mounts the private
+`wiki-sessions` volume at `/app/sessions` so the next wiki container can restore the selected character
+and open tabs can keep using their CSRF tokens. Use one wiki instance per volume. A forced stop or
+removing the volume can require a new login. Local runs use `~/.vallterra/wiki-sessions/<port>`.
+
 ## Wiki navigation
 
 After the page loads, the browser preloads **Available links** to other notes. Hovering or focusing a

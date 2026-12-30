@@ -31,7 +31,7 @@ ENTRYPOINT ["java","-jar","/app/app.jar"]
 
 FROM base AS wiki
 # Match the owner of the existing Vallterra uploads volume.
-RUN mkdir /app/uploads && chown 65532:65532 /app/uploads
+RUN mkdir /app/uploads /app/sessions && chown 65532:65532 /app/uploads /app/sessions && chmod 700 /app/sessions
 COPY --from=build /workspace/wiki/build/libs/wiki-*-SNAPSHOT.jar /app/app.jar
 USER 65532:65532
 EXPOSE 9001

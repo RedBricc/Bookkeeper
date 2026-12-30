@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import vallterra.wiki.page.WikiPages;
 import vallterra.wiki.security.WikiSession;
 
 import java.io.IOException;
@@ -29,7 +30,7 @@ public class WikiPreloadFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !Strings.CS.equals(request.getHeader("X-Wiki-Preload"), "1")
+        return !Strings.CS.equals(request.getHeader(WikiPages.PRELOAD_HEADER), "1")
                 || !Strings.CS.equals(request.getMethod(), "POST")
                 || !Strings.CS.startsWith(request.getRequestURI(), "/notes/");
     }

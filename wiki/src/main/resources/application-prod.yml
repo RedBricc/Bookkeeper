@@ -9,5 +9,6 @@ server:
   forward-headers-strategy: native
   servlet:
     session:
+      store-dir: /app/sessions
       cookie:
         secure: true

@@ -29,6 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -128,6 +129,7 @@ class WikiAccountApiTest extends AbstractWikiIntegrationTest {
         mockMvc.perform(post("/logout").session(session)).andExpect(status().isForbidden());
         mockMvc.perform(wikiFixtures.withCsrf(session, post("/logout")))
                 .andExpect(status().isOk())
+                .andExpect(cookie().maxAge("WIKI_SESSION", 0))
                 .andExpect(header().string("HX-Redirect", "/login"));
         assertThat(session.isInvalid()).isTrue();
     }
@@ -165,12 +167,43 @@ class WikiAccountApiTest extends AbstractWikiIntegrationTest {
     }
 
     @Test
-    void stopsUsingAWikiIdentityAfterTwentyFourHours() throws Exception {
+    void extendsLoginForThirtyDaysFromTheLastVisit() throws Exception {
+        var user = wikiFixtures.account("Reader", "player");
+        wikiFixtures.character(user, "Aria");
+        var session = wikiFixtures.login(user);
+        var lifetime = Duration.ofDays(30);
+        assertThat(session.getMaxInactiveInterval()).isEqualTo(lifetime.toSeconds());
+
+        when(clock.instant()).thenReturn(LOGIN_TIME.plus(Duration.ofDays(29)));
+        var visit = mockMvc.perform(get(WikiPages.HOME).session(session).secure(true))
+                .andExpect(status().isOk())
+                .andExpect(cookie().value("WIKI_SESSION", session.getId()))
+                .andExpect(cookie().maxAge("WIKI_SESSION", Math.toIntExact(lifetime.toSeconds())))
+                .andExpect(cookie().httpOnly("WIKI_SESSION", true))
+                .andExpect(cookie().secure("WIKI_SESSION", true))
+                .andExpect(cookie().path("WIKI_SESSION", "/"))
+                .andReturn();
+        assertThat(visit.getResponse().getHeaders(HttpHeaders.SET_COOKIE)).singleElement().asString().contains("SameSite=Strict");
+
+        when(clock.instant()).thenReturn(LOGIN_TIME.plus(Duration.ofDays(58)));
+        var profile = mockMvc.perform(get("/profile-widget").session(session)).andExpect(status().isOk()).andReturn();
+        assertThat(profile.getResponse().getContentAsString()).contains("Aria");
+    }
+
+    @Test
+    void expiresAfterThirtyDaysEvenWhenBackgroundNavigationContinues() throws Exception {
         var user = wikiFixtures.account("PlayerOne", "player");
         wikiFixtures.character(user, "Aria");
         var session = wikiFixtures.login(user);
+        var preload = wikiFixtures.withCsrf(session, post(WikiPages.HOME).header("X-Wiki-Preload", "1"));
 
-        when(clock.instant()).thenReturn(LOGIN_TIME.plus(Duration.ofHours(24)));
+        when(clock.instant()).thenReturn(LOGIN_TIME.plus(Duration.ofDays(29)));
+        mockMvc.perform(preload).andExpect(status().isOk()).andExpect(header().doesNotExist(HttpHeaders.SET_COOKIE));
+        mockMvc.perform(get("/navigation/events").session(session))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist(HttpHeaders.SET_COOKIE));
+
+        when(clock.instant()).thenReturn(LOGIN_TIME.plus(Duration.ofDays(30)));
         var page = mockMvc.perform(get(WikiPages.HOME).session(session)).andExpect(status().isOk()).andReturn();
         var html = Jsoup.parse(page.getResponse().getContentAsString());
         assertThat(html.select("#profile-widget .username").text()).isEqualTo("Traveler");
