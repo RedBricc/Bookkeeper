@@ -140,6 +140,11 @@
                 max-height: 100dvh;
             }
 
+            /* Keep lazy map images off the network while the mobile menu is closed. */
+            &:not(.toggled) .map {
+                display: none;
+            }
+
             & .content-widget-header {
                 width: 100%;
                 padding: 10px;

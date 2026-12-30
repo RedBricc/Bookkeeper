@@ -47,32 +47,37 @@ the specific blocker and the query or evidence needed to resolve the question.
 
 ## Project overview
 
-Bookkeeper is the Vaadin management application for the Vallterra wiki. It uses Java 25, Spring Boot,
-PostgreSQL, Flyway, jOOQ, Lombok and MapStruct. Check `build.gradle` for dependency versions.
+Bookkeeper and the Vallterra wiki are separate Spring Boot applications with a shared Java 25 backend.
+They use PostgreSQL, Flyway, jOOQ, Lombok and MapStruct. Check the root and module `build.gradle` files for versions.
 
-- Run `vallterra.bookkeeper.BookkeeperApplication`. The default port is 9696.
-- Backend code lives in `src/main/java/vallterra/bookkeeper/backend/`, Spring configuration in
-  `src/main/java/vallterra/bookkeeper/config/` and Vaadin views in `src/main/java/vallterra/bookkeeper/ui/view/`.
-- When changing configuration, check `src/main/resources/application.yml`, the affected profile files and
-  deployment overrides in `compose.yaml`. Preserve intentional differences between environments.
+- Run `vallterra.bookkeeper.BookkeeperApplication` on port 9696 for Vaadin management. Its configuration and views
+  live under `src/main/java/vallterra/bookkeeper/`.
+- Run `vallterra.wiki.WikiApplication` on port 9001 for the public site. Keep its HTTP endpoints in
+  `wiki/src/main/java/vallterra/wiki/`, templates and notes in `wiki/src/main/resources/wiki/` and frontend
+  sources in `wiki/frontend/`.
+- Shared capabilities live in `backend/src/main/java/vallterra/bookkeeper/backend/`. Keep the applications
+  independent and extend existing services and repositories before adding new ones.
+- When changing configuration, check the affected `application.yml` and profile files under `src/main/resources/`
+  and `wiki/src/main/resources/`, and deployment overrides in `compose.yaml`. Preserve intentional differences
+  between environments. Only Bookkeeper runs application database migrations in production.
 
 ## Build and verification
 
 Use the Gradle wrapper. Run `./gradlew clean build` for a full build and `./gradlew test` for tests.
 Enable annotation processing in IntelliJ IDEA for Lombok and MapStruct.
 
-**Check the generation database before compiling or running tests.** In `build.gradle`, `compileJava` depends
+**Check the generation database before compiling or running tests.** In `backend/build.gradle`, `compileJava` depends
 on `jooqCodegen`, which depends on both `flywayClean` and `flywayMigrate`. The clean task deletes schema objects.
 The default target is local `vallterra_gen`. If `gen.db.url` is set, verify that it points to a disposable
 generation database. Never point these tasks at application data.
 
 ## Database development
 
-- Add Flyway migrations under `src/main/resources/db/migration/`. Use `V{version}__{description}.sql` for
+- Add Flyway migrations under `backend/src/main/resources/db/migration/`. Use `V{version}__{description}.sql` for
   versioned changes and `R__{description}.sql` for repeatable views such as `R__adventure_view.sql`.
-- Let Spring Boot apply migrations to the application database at startup. Use `./gradlew jooqCodegen`
+- Let Spring Boot apply migrations to the application database at startup. Use `./gradlew :backend:jooqCodegen`
   to refresh generated classes from the separate generation database. Never invoke standalone Flyway tasks.
-- Check current generated tables, records and POJOs under `build/generated-sources/jooq/org/jooq/generated/tables/`
+- Check current generated tables, records and POJOs under `backend/build/generated-sources/jooq/org/jooq/generated/tables/`
   for exact names and types. Do not guess from migration history.
 - Check which fields the database manages for the affected table. Leave trigger-managed audit fields to the trigger.
 

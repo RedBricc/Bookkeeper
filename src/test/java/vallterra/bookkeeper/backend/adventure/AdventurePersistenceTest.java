@@ -8,7 +8,7 @@ import org.jooq.generated.tables.pojos.Quest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import vallterra.bookkeeper.backend.quest.QuestRepository;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.test_record.factory.JooqTestRecordService;
 
 import java.util.UUID;
@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class AdventurePersistenceTest extends AbstractDatabaseIntegrationTest {
+class AdventurePersistenceTest extends AbstractBookkeeperIntegrationTest {
 
     private final JooqTestRecordService jooqTestRecordService;
     private final QuestRepository questRepository;

@@ -9,7 +9,7 @@ import org.jooq.generated.tables.pojos.VallterraUser;
 import org.jooq.generated.tables.pojos.WikiUser;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.test_record.factory.JooqTestRecordService;
 
 import java.util.UUID;
@@ -22,7 +22,7 @@ import static org.jooq.generated.Tables.WIKI_USER;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class UserPersistenceTest extends AbstractDatabaseIntegrationTest {
+class UserPersistenceTest extends AbstractBookkeeperIntegrationTest {
 
     private final DSLContext db;
     private final JooqTestRecordService jooqTestRecordService;

@@ -13,7 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import vallterra.bookkeeper.backend.adventure.AdventureRepository;
 import vallterra.bookkeeper.backend.adventure.CharacterAdventureRepository;
 import vallterra.bookkeeper.backend.quest.QuestRepository;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.ui.view.adventure.AdventureDetailView;
 import vallterra.bookkeeper.ui.view.quest.QuestDetailView;
 
@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class DetailViewTest extends AbstractDatabaseIntegrationTest {
+class DetailViewTest extends AbstractBookkeeperIntegrationTest {
 
     private final QuestRepository questRepository;
     private final AdventureRepository adventureRepository;

@@ -1,5 +1,4 @@
 import './scripts/import.js';
-import 'htmx-ext-sse';
 import './scripts/background.js';
 
 if (APP_ENV === 'development') {

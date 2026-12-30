@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: wiki
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/vallterra
+    username: bookkeeper
+    password: admin
+  threads:
+    virtual:
+      enabled: true
+  jooq:
+    sql-dialect: postgres
+  flyway:
+    baseline-on-migrate: true
+  freemarker:
+    template-loader-path: classpath:/wiki/templates/
+    cache: true
+    settings:
+      incompatible_improvements: 2.3.34
+      number_format: computer
+      url_escaping_charset: UTF-8
+  web:
+    resources:
+      add-mappings: false
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+server:
+  port: 9001
+  compression:
+    enabled: true
+  servlet:
+    session:
+      timeout: 24h
+      cookie:
+        name: WIKI_SESSION
+        same-site: strict

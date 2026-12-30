@@ -1,0 +1,47 @@
+plugins {
+    id 'org.springframework.boot'
+}
+
+ext.commonmarkVersion = '0.33.0'
+
+dependencies {
+    implementation project(':backend')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation 'org.springframework.boot:spring-boot-starter-freemarker'
+    implementation "org.commonmark:commonmark:${commonmarkVersion}"
+    implementation "org.commonmark:commonmark-ext-autolink:${commonmarkVersion}"
+    implementation "org.commonmark:commonmark-ext-gfm-strikethrough:${commonmarkVersion}"
+    implementation "org.commonmark:commonmark-ext-gfm-tables:${commonmarkVersion}"
+    implementation "org.commonmark:commonmark-ext-heading-anchor:${commonmarkVersion}"
+    implementation "org.commonmark:commonmark-ext-task-list-items:${commonmarkVersion}"
+
+    testImplementation testFixtures(project(':backend'))
+}
+
+def wikiFrontend = layout.projectDirectory.dir('frontend')
+def wikiBundle = layout.buildDirectory.dir('wiki-frontend')
+def npmCommand = System.getProperty('os.name').startsWith('Windows') ? 'npm.cmd' : 'npm'
+
+def installWikiFrontend = tasks.register('installWikiFrontend', Exec) {
+    workingDir wikiFrontend
+    inputs.files(wikiFrontend.file('package.json'), wikiFrontend.file('package-lock.json'))
+    outputs.dir(wikiFrontend.dir('node_modules'))
+    commandLine npmCommand, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'
+}
+
+def buildWikiFrontend = tasks.register('buildWikiFrontend', Exec) {
+    dependsOn installWikiFrontend
+    workingDir wikiFrontend
+    inputs.files(wikiFrontend.file('package.json'), wikiFrontend.file('package-lock.json'), wikiFrontend.file('webpack.config.js'))
+    inputs.dir(wikiFrontend.dir('src'))
+    outputs.dir(wikiBundle)
+    commandLine npmCommand, 'run', 'build', '--', '--output-path', wikiBundle.get().asFile.absolutePath
+}
+
+tasks.named('processResources') {
+    from(buildWikiFrontend) {
+        into 'wiki/assets/dist'
+    }
+}

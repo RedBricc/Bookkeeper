@@ -9,7 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.BadSqlGrammarException;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.test_record.factory.JooqTestRecordService;
 import vallterra.bookkeeper.ui.data.GridContext;
 
@@ -22,7 +22,7 @@ import static org.jooq.generated.tables.WikiUser.WIKI_USER;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class JooqDataProviderTest extends AbstractDatabaseIntegrationTest {
+class JooqDataProviderTest extends AbstractBookkeeperIntegrationTest {
 
     private final JooqTestRecordService jooqTestRecordService;
     private final GridContext gridContext;

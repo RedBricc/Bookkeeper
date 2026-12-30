@@ -8,7 +8,7 @@ import org.jooq.generated.tables.records.PointRewardRecord;
 import org.jooq.types.YearToSecond;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.ui.component.filter.component.ToggleableDurationRangeFilter;
 import vallterra.bookkeeper.ui.data.GridContext;
 import vallterra.bookkeeper.ui.view.points.PointRewardsView;
@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.jooq.generated.Tables.POINT_REWARD;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class PointRewardsViewTest extends AbstractDatabaseIntegrationTest {
+class PointRewardsViewTest extends AbstractBookkeeperIntegrationTest {
 
     private final DSLContext db;
     private final GridContext gridContext;

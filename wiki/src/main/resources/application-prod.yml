@@ -1,0 +1,13 @@
+spring:
+  flyway:
+    enabled: false
+  datasource:
+    url: ${DB_URL}
+    username: wiki
+    password: ${DB_PASSWORD}
+server:
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        secure: true

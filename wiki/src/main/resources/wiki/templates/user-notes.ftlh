@@ -1,29 +1,22 @@
-{{ block "user-notes" . }}
+<#assign profile = content.profile>
+<#assign character = profile.character>
 <div id="user-notes" class="notes">
     <form   class="notes-container"
-            {{ if .CanEdit }}
+            <#if profile.canEdit>
             onerror="alert('Error: ' + JSON.stringify(event.detail));"
-            hx-trigger="submit, input delay:200ms"
-            hx-post="/user-notes/update?character={{ .Character.Slug }}"
-            hx-target="#user-notes-result" 
+            hx-trigger="submit, input delay:200ms" hx-sync="this:queue last"
+            hx-post="/user-notes/update?character=${(character.slug!"")?url}"
+            hx-target="#user-notes-result"
             hx-swap="outerHTML"
-            {{ end }}>
-        <h2>{{ .Character.Name }}'s notes</h1>
-        <input type="hidden" name="id" value="{{ .Character.Id }}">
-        <textarea id="characterNotes" name="characterNotes" rows="20" {{ if not .CanEdit }}readonly{{ end }} >{{ .Character.Notes }}</textarea>
-        {{ if .CanEdit }}
+            </#if>>
+        <h2>${character.name!""}'s notes</h2>
+        <input type="hidden" name="id" value="${character.id!""}">
+        <textarea id="characterNotes" name="characterNotes" rows="20" <#if !profile.canEdit>readonly</#if> >${character.notes!""}</textarea>
+        <#if profile.canEdit>
         <div class="submit-container">
             <input type="submit" value="Save" class="default">
             <div class="result" id="user-notes-result"></div>
         </div>
-        {{ end }}
+        </#if>
     </form>
 </div>
-{{ end }}
-
-{{ block "update-user-notes-result" . }}
-<div    class="result"
-        id="user-notes-result">
-    {{ .Result }}
-</div>
-{{ end }}

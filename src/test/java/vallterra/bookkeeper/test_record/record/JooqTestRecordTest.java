@@ -11,7 +11,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
-import vallterra.bookkeeper.support.AbstractDatabaseIntegrationTest;
+import vallterra.bookkeeper.support.AbstractBookkeeperIntegrationTest;
 import vallterra.bookkeeper.test_record.TestRecordInitializedException;
 import vallterra.bookkeeper.test_record.TestRecordNotInitializedException;
 
@@ -21,7 +21,7 @@ import static org.jooq.generated.tables.Character.CHARACTER;
 import static org.junit.jupiter.api.Assertions.*;
 
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-class JooqTestRecordTest extends AbstractDatabaseIntegrationTest {
+class JooqTestRecordTest extends AbstractBookkeeperIntegrationTest {
 
     private final ObjectProvider<TestCharacter> testCharacterProvider;
     private final ObjectProvider<JooqTestRecord<?, ?, ?, ?>> fixtures;

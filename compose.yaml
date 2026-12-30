@@ -1,5 +1,8 @@
 volumes:
   pgdata:
+  wiki-uploads:
+    external: true
+    name: vallterra_app-uploaded
 
 networks:
   web:
@@ -11,7 +14,8 @@ services:
       context: .
       dockerfile: Dockerfile
       target: build
-    command: gradle test --no-daemon -x compileJava -x vaadinPrepareFrontend
+    # With Ryuk disabled, each test JVM asks Docker to clean up its own containers at shutdown.
+    command: ./gradlew test --no-daemon --no-parallel -x compileJava -x vaadinPrepareFrontend
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     extra_hosts:
@@ -38,10 +42,22 @@ services:
       - /etc/vallterra/vallterra.env
     networks: [ web ]
     restart: unless-stopped
-    healthcheck:
-      test: [ "CMD", "wget", "-q", "--spider", "http://127.0.0.1:9696/actuator/health" ]
-      interval: 30s
-      retries: 3
+  wiki:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: wiki
+    depends_on:
+      bookkeeper:
+        condition: service_healthy
+    env_file:
+      - /etc/vallterra/wiki.env
+    volumes:
+      - wiki-uploads:/app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [ web ]
+    restart: unless-stopped
   nginx:
     image: bookkeeper-nginx:1.30.8-20261124
     build:
@@ -52,6 +68,8 @@ services:
     container_name: nginx-proxy
     depends_on:
       bookkeeper:
+        condition: service_healthy
+      wiki:
         condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"

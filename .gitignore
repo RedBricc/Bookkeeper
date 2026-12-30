@@ -50,6 +50,11 @@ out/
 /vite.config.ts
 /src/main/frontend/generated/
 
+### Wiki ###
+/uploads/
+/wiki/uploads/
+/wiki/frontend/assets/dist/
+
 ### Secrets ###
 /.store/
 /devops/

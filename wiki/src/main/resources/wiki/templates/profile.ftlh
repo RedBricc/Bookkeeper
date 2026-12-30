@@ -1,86 +1,83 @@
-{{ block "full-profile" . }}
-{{ template "profile" . }}
-{{ template "profile-activity" . }}
-{{ end }}
-
-{{ block "profile" . }}
-    <div id="profile" class="profile">
+<#assign profile = content.profile>
+<#assign character = profile.character>
+<#if view?string != "PROFILE_EDIT">
+<div id="profile" class="profile">
         <div class="profile-top-container">
             <div class="profile-image-container">
-                {{ if .Character.Image.Valid }}
-                <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/{{ .Character.Image.String }}">
-                {{ else }}
+                <#if character.image?has_content>
+                <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/${character.image?url}">
+                <#else>
                 <img class="profile-avatar" alt="Profile picture" src="/assets/static/profile_full_v2.webp">
-                {{ end }}
+                </#if>
                 <img class="profile-frame" alt="Profile frame" src="/assets/static/profile_frame.webp">
-                {{ if .CanEdit }}
+                <#if profile.canEdit>
                 <div class="profile-actions">
                     <a class="profile-action transition"
-                        hx-post="/profile/edit?character={{ .Character.Slug }}"
-                        hx-target="#profile">
+                        hx-post="/profile/edit?character=${(character.slug!"")?url}"
+                        hx-swap="outerHTML" hx-target="#profile">
                         <span class="material-symbols-outlined">edit</span>
                     </a>
-                    <a  class="profile-action transition" 
-                        title="Notes" 
-                        hx-post="/user-notes?character={{ .Character.Slug }}"
+                    <a  class="profile-action transition"
+                        title="Notes"
+                        hx-post="/user-notes?character=${(character.slug!"")?url}"
                         hx-target="#main"
                         hx-swap="show:window:top"
                         hx-push-url="true">
                         <span class="material-symbols-outlined">comment</span>
                     </a>
                 </div>
-                {{ end }}
+                </#if>
             </div>
             <div class="profile-info">
-                <h1>{{ .Character.Name }}</h1>
-                <h2>{{ .Character.Race }} {{ .Character.Class }}</h2>
+                <h1>${character.name!""}</h1>
+                <h2>${character.race!""} ${character.mainClass}</h2>
                 <div class="profile-stats">
                     <div class="profile-stat-group grid">
                         <div class="profile-stat" title="Level">
                             <span class="material-symbols-outlined">star</span>
-                            <span>{{ .Character.Level }}</span>
+                            <span>${character.level!""}</span>
                         </div>
                         <div class="profile-stat" title="Speed">
                             <span class="material-symbols-outlined">double_arrow</span>
-                            <span>{{ .Character.Speed }}ft</span>
+                            <span>${character.speed!""}ft</span>
                         </div>
                         <div class="profile-stat" title="Armor class">
                             <span class="material-symbols-outlined">shield</span>
-                            <span>{{ .Character.ArmorClass }}</span>
+                            <span>${character.armorClass!""}</span>
                         </div>
                         <div class="profile-stat" title="Initiative">
                             <span class="material-symbols-outlined">bolt</span>
-                            <span>{{ .Character.Initiative }}</span>
+                            <span>${character.initiative!""}</span>
                         </div>
                         <div class="profile-stat" title="Passive perception">
                             <span class="material-symbols-outlined">visibility</span>
-                            <span>{{ .Character.PassivePerception }}</span>
+                            <span>${character.passivePerception!""}</span>
                         </div>
                         <div class="profile-stat" title="Passive insight">
                             <span class="material-symbols-outlined">psychology</span>
-                            <span>{{ .Character.PassiveInsight }}</span>
+                            <span>${character.passiveInsight!""}</span>
                         </div>
                     </div>
                     <div></div>
                     <div class="profile-stat-group">
                         <div class="profile-stat" title="Languages">
                             <span class="material-symbols-outlined">auto_stories</span>
-                            <span>{{ .Character.Languages }}</span>
+                            <span>${character.languages!""}</span>
                         </div>
                     </div>
                     <div class="profile-stat-group">
                         <div class="profile-stat" title="Tools">
                             <span class="material-symbols-outlined">construction</span>
-                            <span>{{ .Character.Tools }}</span>
+                            <span>${character.tools!""}</span>
                         </div>
                     </div>
                     <div class="profile-stat-group">
                         <div class="profile-stat" title="Xp">
                             <span class="material-symbols-outlined">science</span>
-                            <span>{{ .Character.Xp }}</span>
+                            <span>${character.xp!""}</span>
                         </div>
                     </div>
-                    {{ if .Character.Points }}
+                    <#if (character.points!0) != 0>
                     <div class="profile-stat-group">
                         <div class="profile-stat" title="Points">
                             <span class="material-symbols-outlined">rewarded_ads</span>
@@ -90,154 +87,100 @@
                                 hx-target="#main"
                                 hx-swap="show:window:top"
                                 hx-push-url="true">
-                                {{ .Character.Points }}
+                                ${character.points!""}
                             </a>
                         </div>
                     </div>
-                    {{ end }}
+                    </#if>
                 </div>
             </div>
         </div>
         <div class="profile-bottom-container">
             <div class="profile-bio">
                 <h2>Bio</h2>
-                <p>{{ .Character.Bio }}</p>
+                <p>${character.bio!""}</p>
             </div>
         </div>
     </div>
-{{ end }}
-
-{{ block "profile-activity" . }}
+<#if view?string == "PROFILE">
 <div id="profile-activity" class="profile-activity">
-    <div class="profile-adventures {{ if not .CanEdit }} party {{ end }}"  >
+    <div class="profile-adventures <#if !profile.canEdit> party </#if>"  >
         <header class="profile-adventure-heder">
             <h2>Adventures</h2>
-            {{ if .CanEdit }}
+            <#if profile.canEdit>
             <h2>Notes</h2>
-            {{ else }}
+            <#else>
             <h2>Party</h2>
-            {{ end }}
+            </#if>
         </header>
         <div class="profile-adventure-container">
-            {{ if .CanEdit }}
-            {{ range .FullCharacterAdventures }}
+            <#if profile.canEdit>
+            <#list profile.activity as activity>
             <form class="profile-adventure-item transition"
                 onerror="alert('Error: ' + JSON.stringify(event.detail));"
-                hx-post="/adventure/user-notes/update?characterAdventureId={{ .CharacterAdventure.Id }}"
-                hx-target="#submit-result-{{ .CharacterAdventure.Id }}" 
+                hx-post="/adventure/user-notes/update?characterAdventureId=${activity.id}"
+                hx-target="#submit-result-${activity.id}"
                 hx-swap="outerHTML"
-                hx-trigger="submit, input delay:200ms">
-                <a  class="adventure-link {{ if eq .CharacterAdventure.InParty false }} removed {{ end }}"
-                    href="/adventure/{{ .Adventure.Slug }}"
-                    title="{{ .Quest.Name }}" 
-                    hx-post="/adventure/{{ .Adventure.Slug }}"
+                hx-trigger="submit, input delay:200ms" hx-sync="this:queue last">
+                <a  class="adventure-link <#if !activity.inParty> removed </#if>"
+                    href="/adventure/${activity.slug?url}"
+                    title="${activity.questName}"
+                    hx-post="/adventure/${activity.slug?url}"
                     hx-target="#main"
                     hx-swap="show:window:top"
                     hx-push-url="true">
-                    <span>{{ .Quest.Name }}</span>
+                    <span>${activity.questName}</span>
                 </a>
-                <textarea   class="adventure-note transition" 
-                            placeholder="Add a note..." 
-                            id="adventure-user-notes-{{ .CharacterAdventure.Id }}" 
-                            name="characterAdventureNotes">{{ .CharacterAdventure.Notes }}</textarea>
-                <div class="result" id="submit-result-{{ .CharacterAdventure.Id }}"></div>
+                <textarea   class="adventure-note transition"
+                            placeholder="Add a note..."
+                            id="adventure-user-notes-${activity.id}"
+                            name="characterAdventureNotes">${activity.notes}</textarea>
+                <div class="result" id="submit-result-${activity.id}"></div>
             </form>
-            {{ end }}
-            {{ else }}
-            {{ range .FullCharacterAdventures }}
+            </#list>
+            <#else>
+            <#list profile.activity as activity>
             <div class="profile-adventure-item transition">
                 <a  class="adventure-link"
-                    title="{{ .Quest.Name }}" 
-                    hx-post="/adventure/{{ .Adventure.Slug }}"
+                    title="${activity.questName}"
+                    hx-post="/adventure/${activity.slug?url}"
                     hx-target="#main"
                     hx-swap="show:window:top"
                     hx-push-url="true">
-                    <span>{{ .Quest.Name }}</span>
+                    <span>${activity.questName}</span>
                 </a>
                 <div class="party-members">
-                    {{ range .Party }}
-                    <a  title="{{ .Name }}" 
-                        hx-post="/profile?character={{ .Slug }}"
+                    <#list profile.party(activity.adventureId) as member>
+                    <a  title="${member.name}"
+                        hx-post="/profile?character=${(member.slug!"")?url}"
                         hx-target="#main"
                         hx-swap="show:window:top"
-                        hx-push-url="true">{{ .Name }}</a>
-                    {{ end }}
+                        hx-push-url="true">${member.name}</a>
+                    </#list>
                 </div>
             </div>
-            {{ end }}
-            {{ end }}
+            </#list>
+            </#if>
         </div>
     </div>
 </div>
-{{ end }}
-
-{{ block "update-profile-widget" . }}
-<div class="profile-widget-container" id="profile-widget" hx-swap-oob="innerHTML">
-    {{ template "profile-widget" . }}
-</div>
-{{ end }}
-
-{{ block "profile-widget" . }}
-<button class="profile-widget closed" onclick="htmx.toggleClass(this, 'closed')">
-    <div class="avatar-container">
-        {{ if .CurrentCharacter.Image.Valid }}
-        <img class="avatar transition" alt="Profile picture" src="/assets/uploaded/profile_image/{{ .CurrentCharacter.Image.String }}">
-        {{ else }}
-        <img class="avatar transition full" alt="Profile picture" src="/assets/static/profile_small.webp">
-        {{ end }}
-    </div>
-    <a class="username" 
-            href="/profile"
-            hx-post="/profile" 
-            hx-target="#main"
-            hx-swap="show:window:top"
-            hx-push-url="true">
-            {{ .CurrentCharacter.ShortName }} </a>
-    {{ if .IsLoggedIn }}
-    <a  class="widget-icon" 
-            title="Notes" 
-            hx-post="/user-notes?character={{ .CurrentCharacter.Slug }}"
-            hx-target="#main"
-            hx-swap="show:window:top"
-            hx-push-url="true">
-            <span class="material-symbols-outlined">comment</span>
-        </a>
-    <a class="widget-icon" 
-            href="/settings"
-            hx-post="/settings" 
-            hx-target="#main"
-            hx-swap="show:window:top"
-            hx-push-url="true">
-        <span class="material-symbols-outlined">settings</span>
-    </a>
-    {{ end }}
-    <a class="widget-icon" 
-            href="/logout"
-            hx-post="/logout" 
-            hx-target="#main"
-            hx-swap="show:window:top"
-            hx-push-url="true">
-        <span class="material-symbols-outlined">logout</span>
-    </a>
-</button>
-{{ end }}
-
-{{ block "profile-edit" . }}
-<form   enctype="multipart/form-data"
+</#if>
+<#else>
+<form   enctype="multipart/form-data" hx-encoding="multipart/form-data"
         onerror="alert('Error: ' + JSON.stringify(event.detail));"
         id="profile-edit"
         class="profile edit"
-        hx-post="/profile/update?character={{ .Character.Slug }}"
-        hx-target="#profile" 
+        hx-post="/profile/update?character=${(character.slug!"")?url}"
+        hx-swap="outerHTML" hx-target="this"
         hx-trigger="submit">
-    <input type="hidden" hidden id="id" name="id" value="{{ .Character.Id }}">
+    <input type="hidden" hidden id="id" name="id" value="${character.id!""}">
     <div class="profile-top-container">
         <div class="profile-image-container edit">
-            {{ if .Character.Image.Valid }}
-            <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/{{ .Character.Image.String }}">
-            {{ else }}
+            <#if character.image?has_content>
+            <img class="profile-avatar" alt="Profile picture" src="/assets/uploaded/profile_image/${character.image?url}">
+            <#else>
             <img class="profile-avatar" alt="Profile picture" src="/assets/static/profile_full_v2.webp">
-            {{ end }}
+            </#if>
             <img class="profile-frame" alt="Profile frame" src="/assets/static/profile_frame.webp">
             <div class="profile-image-upload">
                 <label for="image" class="edit-image">
@@ -245,91 +188,91 @@
                 </label>
                 <input type="file" id="image" name="image" accept="image/*">
             </div>
-            {{ if .CanEdit }}
+            <#if profile.canEdit>
             <div class="profile-actions">
                 <input class="profile-action transition material-symbols-outlined" type="submit" value="save">
                 <a class="profile-action transition" title="Notes" disabled>
                     <span class="material-symbols-outlined">comment</span>
                 </a>
             </div>
-            {{ end }}
+            </#if>
         </div>
         <div class="profile-info">
             <h2>
-                <input type="text" name="name" id="name" value="{{ .Character.Name }}" required>
-                <input type="text" name="shortName" id="shortName" value="{{ .Character.ShortName }}" required>
+                <input type="text" name="name" id="name" value="${character.name!""}" required>
+                <input type="text" name="shortName" id="shortName" value="${character.shortName!""}" required>
             </h2>
             <h2>
-                <input type="text" name="race" id="race" value="{{ .Character.Race }}">
-                <input type="text" name="class" id="class" value="{{ .Character.Class }}">
+                <input type="text" name="race" id="race" value="${character.race!""}">
+                <input type="text" name="class" id="class" value="${character.mainClass}">
             </h2>
             <div class="profile-stats">
                 <div class="profile-stat-group grid">
                     <div class="profile-stat" title="Level">
                         <label for="level" class="material-symbols-outlined">star</label>
-                        <input type="number" name="level" id="level" value="{{ .Character.Level }}">
+                        <input type="number" name="level" id="level" value="${character.level!""}">
                     </div>
                     <div class="profile-stat" title="Speed">
                         <label for="speed" class="material-symbols-outlined">double_arrow</label>
-                        <input type="number" name="speed" id="speed" value="{{ .Character.Speed }}">
+                        <input type="number" name="speed" id="speed" value="${character.speed!""}">
                     </div>
                     <div class="profile-stat" title="Armor class">
                         <label for="armorClass" class="material-symbols-outlined">shield</label>
-                        <input type="number" name="armorClass" id="armorClass" value="{{ .Character.ArmorClass }}">
+                        <input type="number" name="armorClass" id="armorClass" value="${character.armorClass!""}">
                     </div>
                     <div class="profile-stat" title="Initiative">
                         <label for="initiative" class="material-symbols-outlined">bolt</label>
-                        <input type="number" name="initiative" id="initiative" value="{{ .Character.Initiative }}">
+                        <input type="number" name="initiative" id="initiative" value="${character.initiative!""}">
                     </div>
                     <div class="profile-stat" title="Passive perception">
                         <label for="passivePerception" class="material-symbols-outlined">visibility</label>
-                        <input type="number" name="passivePerception" id="passivePerception" value="{{ .Character.PassivePerception }}">
+                        <input type="number" name="passivePerception" id="passivePerception" value="${character.passivePerception!""}">
                     </div>
                     <div class="profile-stat" title="Passive insight">
                         <label for="passiveInsight" class="material-symbols-outlined">psychology</label>
-                        <input type="number" name="passiveInsight" id="passiveInsight" value="{{ .Character.PassiveInsight }}">
+                        <input type="number" name="passiveInsight" id="passiveInsight" value="${character.passiveInsight!""}">
                     </div>
                 </div>
                 <div></div>
                 <div class="profile-stat-group">
                     <div class="profile-stat" title="Languages">
                         <label for="languages" class="material-symbols-outlined">auto_stories</label>
-                        <input type="text" name="languages" id="languages" value="{{ .Character.Languages }}">
+                        <input type="text" name="languages" id="languages" value="${character.languages!""}">
                     </div>
                 </div>
                 <div class="profile-stat-group">
                     <div class="profile-stat" title="Tools">
                         <label for="tools" class="material-symbols-outlined">construction</label>
-                        <input type="text" name="tools" id="tools" value="{{ .Character.Tools }}">
+                        <input type="text" name="tools" id="tools" value="${character.tools!""}">
                     </div>
                 </div>
                 <div class="profile-stat-group">
                     <div class="profile-stat" title="Xp">
                         <label for="xp" class="material-symbols-outlined">science</label>
-                        <input type="number" name="xp" id="xp" value="{{ .Character.Xp }}">
+                        <input type="number" name="xp" id="xp" value="${character.xp!""}">
                     </div>
                 </div>
-                {{ if .Character.Points }}
+                <#if (character.points!0) != 0>
                 <div class="profile-stat-group">
                         <div class="profile-stat" title="Points">
-                        {{ if .IsAdmin }}
+                        <#if viewer.account.isAdmin()>
                             <label for="points" class="material-symbols-outlined">rewarded_ads</label>
-                            <input type="number" name="points" id="points" value="{{ .Character.Points }}">
-                        {{ else }}
+                            <input type="number" name="points" id="points" value="${character.points!""}">
+                        <#else>
                                 <span class="material-symbols-outlined">rewarded_ads</span>
-                                <span class="reward-button">{{ .Character.Points }}</span>
-                        {{ end }}
+                                <span class="reward-button">${character.points!""}</span>
+                        </#if>
                     </div>
                 </div>
-                {{ end }}
+                </#if>
             </div>
         </div>
     </div>
     <div class="profile-bottom-container">
         <div class="profile-bio">
             <h2>Bio</h2>
-            <textarea name="bio" id="bio" rows="10">{{ .Character.Bio }}</textarea>
+            <textarea name="bio" id="bio" rows="10">${character.bio!""}</textarea>
         </div>
     </div>
 </form>
-{{ end}}
+</#if>
